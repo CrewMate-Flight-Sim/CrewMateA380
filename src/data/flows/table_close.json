@@ -1,0 +1,12 @@
+{
+  "id": "table_close",
+  "name": "Close FO Table",
+  "steps": [
+    {
+      "label": "Table",
+      "read": "(L:INI_TRAY_FO)",
+      "on": "0 (>L:INI_TRAY_FO)",
+      "expect": 0
+    }
+  ]
+}

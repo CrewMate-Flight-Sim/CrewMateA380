@@ -1,0 +1,23 @@
+{
+  "id": "clear_left",
+  "name": "Clear Left",
+  "sound_start": "clear_right.ogg",
+  "steps": [
+    {
+      "label": "Nose Wheel Light",
+      "read": "(L:INI_LIGHTS_NOSE)",
+      "on": "1 (>L:INI_LIGHTS_NOSE)",
+      "expect": 1,
+      "only_if": {
+        "option": "settings.lightsControlMode",
+        "one_of": ["virtual"]
+      }
+    },
+    {
+      "label": "Dome off",
+      "read": "(L:INI_PED_AMBIENT_LT)",
+      "on": "0 (>L:INI_PED_AMBIENT_LT)",
+      "expect": 0
+    }
+  ]
+}

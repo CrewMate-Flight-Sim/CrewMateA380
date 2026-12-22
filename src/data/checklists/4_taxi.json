@@ -1,0 +1,77 @@
+{
+  "id": "taxi",
+  "name": "Taxi Checklist",
+  "items": [
+    {
+      "challenge": "flight_controls.ogg",
+      "response": ["checked", "set and checked"],
+      "label": "Flight Controls",
+      "copilot_response": "checked.ogg"
+    },
+    {
+      "challenge": "flap_settings.ogg",
+      "response": ["config one plus f", "config two", "config three", "set and checked"],
+      "label": "Flap Settings",
+      "validations": [
+        {
+          "when": { "responses": ["config one plus f"] },
+          "checks": [
+            { "type": "simvar", "var": "(A:FLAPS HANDLE INDEX, number)", "expected": 1 },
+            { "type": "store", "store": "takeoff.flaps", "equals": "1" }
+          ],
+          "copilot_response": "config_1_plus_f.ogg"
+        },
+        {
+          "when": { "responses": ["config two"] },
+          "checks": [
+            { "type": "simvar", "var": "(A:FLAPS HANDLE INDEX, number)", "expected": 2 },
+            { "type": "store", "store": "takeoff.flaps", "equals": "2" }
+          ],
+          "copilot_response": "config_2.ogg"
+        },
+        {
+          "when": { "responses": ["config three"] },
+          "checks": [
+            { "type": "simvar", "var": "(A:FLAPS HANDLE INDEX, number)", "expected": 3 },
+            { "type": "store", "store": "takeoff.flaps", "equals": "3" }
+          ],
+          "copilot_response": "config_3.ogg"
+        },
+        {
+          "when": { "responses": ["set and checked"] }
+        }
+      ]
+    },
+    {
+      "challenge": "radar.ogg",
+      "response": ["on", "set and checked"],
+      "label": "Radar"
+    },
+    {
+      "label": "Signs on or auto",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "any",
+              "groups": [
+                [{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 0 }],
+                [{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 1 }]
+              ]
+            },
+            {
+              "type": "any",
+              "groups": [
+                [{ "type": "simvar", "var": "(L:INI_SIGNS_NO_MOBILE)", "expected": 0 }],
+                [{ "type": "simvar", "var": "(L:INI_SIGNS_NO_MOBILE)", "expected": 1 }]
+              ]
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_signs.ogg"
+    }
+  ],
+  "completion": "taxi_checklist_completed.ogg"
+}

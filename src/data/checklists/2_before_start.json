@@ -1,0 +1,64 @@
+{
+  "id": "before_start",
+  "name": "Before Start",
+  "items": [
+    {
+      "challenge": "windows_doors.ogg",
+      "incorrect": "are_you_sure.ogg",
+      "response": ["closed and armed", "set and checked"],
+      "label": "Windows and Doors",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_DOOR0_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR1_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR2_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR3_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR4_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR5_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR6_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR7_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR8_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR9_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR10_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR11_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR12_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR13_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR14_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR15_ARMED)", "expected": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "challenge": "parking_brake.ogg",
+      "incorrect": "are_you_sure.ogg",
+      "response": ["set", "set and checked"],
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(A:BRAKE PARKING INDICATOR, Bool)", "expected": true }]
+        }
+      ],
+      "label": "Parking Brake"
+    },
+    {
+      "challenge": "takeoff_speeds_and_thrust.ogg",
+      "response": ["*", "set and checked"],
+      "label": "Takeoff Speeds and Thrust",
+      "takeoff_confirmation": true
+    },
+    {
+      "label": "Beacon On",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(L:INI_LIGHTS_BEACON)", "expected": 0 }]
+        }
+      ],
+      "incorrect": "check_beacon.ogg"
+    }
+  ],
+  "completion": "before_start_checklist_completed.ogg"
+}

@@ -1,0 +1,229 @@
+{
+  "id": "shutdown",
+  "name": "Shutdown",
+  "steps": [
+    {
+      "label": "Engine 1 Anti Ice",
+      "read": "(L:INI_ENG_ANTI_ICE1_STATE)",
+      "on": "0 (>L:INI_ENG_ANTI_ICE1_STATE)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Engine 2 Anti Ice",
+      "read": "(L:INI_ENG_ANTI_ICE2_STATE)",
+      "on": "0 (>L:INI_ENG_ANTI_ICE2_STATE)",
+      "expect": 0
+    },
+    {
+      "label": "Engine 3 Anti Ice",
+      "read": "(L:INI_ENG_ANTI_ICE3_STATE)",
+      "on": "0 (>L:INI_ENG_ANTI_ICE3_STATE)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Engine 4 Anti Ice",
+      "read": "(L:INI_ENG_ANTI_ICE4_STATE)",
+      "on": "0 (>L:INI_ENG_ANTI_ICE4_STATE)",
+      "expect": 0
+    },
+
+    {
+      "label": "Wing Anti Ice",
+      "read": "(L:INI_WING_ANTI_ICE1_STATE)",
+      "on": "0 (>L:INI_WING_ANTI_ICE1_STATE)",
+      "expect": 0
+    },
+    {
+      "label": "APU Bleed",
+      "read": "(L:INI_AIR_BLEED_APU)",
+      "on": "1 (>L:INI_AIR_BLEED_APU)",
+      "expect": 1
+    },
+    {
+      "label": "Feed Tank 4 Standby Pump",
+      "read": "(L:INI_FUEL_PUMP_STBY_FEED_4)",
+      "on": "0 (>L:INI_FUEL_PUMP_STBY_FEED_4)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Feed Tank 4 Main Pump",
+      "read": "(L:INI_FUEL_PUMP_MAIN_FEED_4)",
+      "on": "0 (>L:INI_FUEL_PUMP_MAIN_FEED_4)",
+      "expect": 0
+    },
+    {
+      "label": "Feed Tank 3 Standby Pump",
+      "read": "(L:INI_FUEL_PUMP_STBY_FEED_3)",
+      "on": "0 (>L:INI_FUEL_PUMP_STBY_FEED_3)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Feed Tank 3 Main Pump",
+      "read": "(L:INI_FUEL_PUMP_MAIN_FEED_3)",
+      "on": "0 (>L:INI_FUEL_PUMP_MAIN_FEED_3)",
+      "expect": 0
+    },
+    {
+      "label": "Feed Tank 2 Standby Pump",
+      "read": "(L:INI_FUEL_PUMP_STBY_FEED_2)",
+      "on": "0 (>L:INI_FUEL_PUMP_STBY_FEED_2)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Feed Tank 2 Main Pump",
+      "read": "(L:INI_FUEL_PUMP_MAIN_FEED_2)",
+      "on": "0 (>L:INI_FUEL_PUMP_MAIN_FEED_2)",
+      "expect": 0
+    },
+    {
+      "label": "Feed Tank 1 Standby Pump",
+      "read": "(L:INI_FUEL_PUMP_STBY_FEED_1)",
+      "on": "0 (>L:INI_FUEL_PUMP_STBY_FEED_1)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Feed Tank 1 Main Pump",
+      "read": "(L:INI_FUEL_PUMP_MAIN_FEED_1)",
+      "on": "0 (>L:INI_FUEL_PUMP_MAIN_FEED_1)",
+      "expect": 0
+    },
+    {
+      "label": "Left Outer Tank Pump",
+      "read": "(L:INI_FUEL_PUMP_OUTR_LEFT)",
+      "on": "0 (>L:INI_FUEL_PUMP_OUTR_LEFT)",
+      "expect": 0
+    },
+    {
+      "label": "Left Mid Tank Forward Pump",
+      "read": "(L:INI_FUEL_PUMP_FWD_MID_LEFT)",
+      "on": "0 (>L:INI_FUEL_PUMP_FWD_MID_LEFT)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Left Mid Tank Aft Pump",
+      "read": "(L:INI_FUEL_PUMP_AFT_MID_LEFT)",
+      "on": "0 (>L:INI_FUEL_PUMP_AFT_MID_LEFT)",
+      "expect": 0
+    },
+    {
+      "label": "Left Inner Tank Forward Pump",
+      "read": "(L:INI_FUEL_PUMP_FWD_INR_LEFT)",
+      "on": "0 (>L:INI_FUEL_PUMP_FWD_INR_LEFT)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Left Inner Tank Aft Pump",
+      "read": "(L:INI_FUEL_PUMP_AFT_INR_LEFT)",
+      "on": "0 (>L:INI_FUEL_PUMP_AFT_INR_LEFT)",
+      "expect": 0
+    },
+    {
+      "label": "Right Inner Tank Forward Pump",
+      "read": "(L:INI_FUEL_PUMP_FWD_INR_RIGHT)",
+      "on": "0 (>L:INI_FUEL_PUMP_FWD_INR_RIGHT)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Right Inner Tank Aft Pump",
+      "read": "(L:INI_FUEL_PUMP_AFT_INR_RIGHT)",
+      "on": "0 (>L:INI_FUEL_PUMP_AFT_INR_RIGHT)",
+      "expect": 0
+    },
+    {
+      "label": "Right Mid Tank Forward Pump",
+      "read": "(L:INI_FUEL_PUMP_FWD_MID_RIGHT)",
+      "on": "0 (>L:INI_FUEL_PUMP_FWD_MID_RIGHT)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Right Mid Tank Aft Pump",
+      "read": "(L:INI_FUEL_PUMP_AFT_MID_RIGHT)",
+      "on": "0 (>L:INI_FUEL_PUMP_AFT_MID_RIGHT)",
+      "expect": 0
+    },
+    {
+      "label": "Right Outer Tank Pump",
+      "read": "(L:INI_FUEL_PUMP_OUTR_RIGHT)",
+      "on": "0 (>L:INI_FUEL_PUMP_OUTR_RIGHT)",
+      "expect": 0
+    },
+    {
+      "label": "Right Trim Tank Pump",
+      "read": "(L:INI_FUEL_PUMP_TRIM_RIGHT)",
+      "on": "0 (>L:INI_FUEL_PUMP_TRIM_RIGHT)",
+      "expect": 0,
+      "skip_delay": true
+    },
+    {
+      "label": "Left Trim Tank Pump",
+      "read": "(L:INI_FUEL_PUMP_TRIM_LEFT)",
+      "on": "0 (>L:INI_FUEL_PUMP_TRIM_LEFT)",
+      "expect": 0
+    },
+    {
+      "label": "Dome on",
+      "read": "(L:INI_PED_AMBIENT_LT)",
+      "on": "100 (>L:INI_PED_AMBIENT_LT)",
+      "expect": 100,
+      "only_if": {
+        "read": "(E:TIME OF DAY)",
+        "one_of": [0, 2, 3]
+      }
+    },
+    {
+      "label": "TCAS STBY",
+      "read": "(L:INI_tcas_mode_pedestal)",
+      "on": "0 (>L:INI_tcas_mode_pedestal)",
+      "expect": 0
+    },
+    {
+      "label": "XPDR STBY",
+      "read": "(L:INI_TCAS_STBY_STATE)",
+      "on": "0 (>L:INI_TCAS_STBY_STATE)",
+      "expect": 0
+    },
+    {
+      "label": "FO LS",
+      "read": "(L:INI_LS_FO)",
+      "on": "0 (>L:INI_LS_FO)",
+      "expect": 0
+    },
+    {
+      "label": "Clock",
+      "read": "(L:INI_CLOCK_RUN_STATE)",
+      "on": "2 (>L:INI_CLOCK_RUN_STATE)",
+      "expect": 2
+    },
+    {
+      "label": "Clock",
+      "read": "(L:INI_CLOCK_RUN_STATE)",
+      "on": "1 (>L:INI_CLOCK_RUN_STATE)",
+      "expect": 1
+    },
+    {
+      "label": "Chrono",
+      "read": "(L:INI_FO_CHRONO_BUTTON)",
+      "on": "1 (>L:INI_FO_CHRONO_BUTTON)",
+      "expect": 1,
+      "skip_verify": true
+    },
+    {
+      "label": "Set Chocks",
+      "read": "(L:INI_CHOCKS_ENABLED)",
+      "on": "1 (>L:INI_CHOCKS_ENABLED)",
+      "expect": 1,
+      "sound_on_execute": "chocks_in_place.ogg",
+      "sound_pack": "GE_Christopher"
+    }
+  ]
+}

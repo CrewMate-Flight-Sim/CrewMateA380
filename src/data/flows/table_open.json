@@ -1,0 +1,12 @@
+{
+  "id": "table_open",
+  "name": "Open FO Table",
+  "steps": [
+    {
+      "label": "Table",
+      "read": "(L:INI_TRAY_FO)",
+      "on": "1 (>L:INI_TRAY_FO)",
+      "expect": 1
+    }
+  ]
+}

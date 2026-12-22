@@ -1,0 +1,120 @@
+{
+  "id": "secure",
+  "name": "Secure",
+  "steps": [
+    {
+      "label": "Crew oxygen",
+      "read": "(L:INI_CREW_SUPPLY)",
+      "on": "0 (>L:INI_CREW_SUPPLY)",
+      "expect": 0
+    },
+    {
+      "label": "IRS 1 NAV",
+      "read": "(L:INI_IRS1_STATE)",
+      "on": "0 (>L:INI_IRS1_STATE)",
+      "expect": 0
+    },
+    {
+      "label": "IRS 2 NAV",
+      "read": "(L:INI_IRS2_STATE)",
+      "on": "0 (>L:INI_IRS2_STATE)",
+      "expect": 0
+    },
+    {
+      "label": "IRS 3 NAV",
+      "read": "(L:INI_IRS3_STATE)",
+      "on": "0 (>L:INI_IRS3_STATE)",
+      "expect": 0
+    },
+    {
+      "label": "Strobe lights",
+      "read": "(L:INI_LIGHTS_STROBE)",
+      "on": "2 (>L:INI_LIGHTS_STROBE)",
+      "expect": 2
+    },
+    {
+      "label": "Beacon lights",
+      "read": "(L:INI_LIGHTS_BEACON)",
+      "on": "1 (>L:INI_LIGHTS_BEACON)",
+      "expect": 1
+    },
+    {
+      "label": "Nav lights",
+      "read": "(L:INI_LIGHTS_NAV)",
+      "on": "1 (>L:INI_LIGHTS_NAV)",
+      "expect": 1
+    },
+    {
+      "label": "Logo lights",
+      "read": "(L:INI_LIGHTS_LOGO)",
+      "on": "2 (>L:INI_LIGHTS_LOGO)",
+      "expect": 2
+    },
+    {
+      "label": "Wing lights",
+      "read": "(L:INI_LIGHTS_WING)",
+      "on": "1 (>L:INI_LIGHTS_WING)",
+      "expect": 1
+    },
+    {
+      "label": "Turnoff Light",
+      "read": "(L:INI_TURNOFF_LIGHT_SWITCH)",
+      "on": "1 (>L:INI_TURNOFF_LIGHT_SWITCH)",
+      "expect": 1
+    },
+    {
+      "label": "Landing lights",
+      "read": "(L:INI_LIGHTS_LANDING)",
+      "on": "1 (>L:INI_LIGHTS_LANDING)",
+      "expect": 1
+    },
+    {
+      "label": "Nose lights",
+      "read": "(L:INI_LIGHTS_NOSE)",
+      "on": "2 (>L:INI_LIGHTS_NOSE)",
+      "expect": 2
+    },
+    {
+      "label": "APU Bleed",
+      "read": "(L:INI_AIR_BLEED_APU)",
+      "on": "1 (>L:INI_AIR_BLEED_APU)",
+      "expect": 1
+    },
+    {
+      "label": "Ext Power 4 Switch",
+      "read": "(L:INI_GEN_EXT_4_ONLINE)",
+      "on": "0 (>L:INI_GEN_EXT_4_ONLINE)",
+      "expect": 0
+    },
+    {
+      "label": "Ext Power 1 Switch",
+      "read": "(L:INI_GEN_EXT_1_ONLINE)",
+      "on": "0 (>L:INI_GEN_EXT_1_ONLINE)",
+      "expect": 0
+    },
+    {
+      "label": "APU",
+      "read": "(L:INI_APU_MASTER_SWITCH)",
+      "on": "0 (>L:INI_APU_MASTER_SWITCH)",
+      "expect": 0
+    },
+    {
+      "label": "Emergency lights",
+      "read": "(L:INI_EMER_EXIT_SWITCH)",
+      "on": "2 (>L:INI_EMER_EXIT_SWITCH)",
+      "expect": 2
+    },
+    {
+      "label": "Seat belts",
+      "read": "(L:INI_SEATBELTS_SWITCH)",
+      "on": "2 (>L:INI_SEATBELTS_SWITCH)",
+      "expect": 2
+    },
+    {
+      "label": "Seat belts",
+      "read": "(L:INI_SIGNS_NO_MOBILE)",
+      "on": "2 (>L:INI_SIGNS_NO_MOBILE)",
+      "expect": 2
+    }
+  ]
+}

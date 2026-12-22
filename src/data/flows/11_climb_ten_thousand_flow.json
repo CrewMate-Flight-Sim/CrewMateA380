@@ -1,0 +1,24 @@
+{
+  "id": "climb_ten_thousand_flow",
+  "name": "Climb Ten Thousand Flow",
+  "steps": [
+    {
+      "label": "Landing Lights",
+      "read": "(L:INI_LIGHTS_LANDING)",
+      "on": "1 (>L:INI_LIGHTS_LANDING)",
+      "expect": 1
+    },
+    {
+      "label": "ND SET",
+      "read": "(L:INI_MAP_RANGE_FO_SWITCH)",
+      "on": "8 (>L:INI_MAP_RANGE_FO_SWITCH)",
+      "expect": 8
+    },
+    {
+      "label": "Table",
+      "read": "(L:INI_TRAY_FO)",
+      "on": "1 (>L:INI_TRAY_FO)",
+      "expect": 1
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "approach",
+  "name": "Approach",
+  "items": [
+    {
+      "challenge": "minimum.ogg",
+      "response": ["feet", "set and checked"],
+      "label": "Minimums Reference"
+    },
+    {
+      "challenge": "auto_brake.ogg",
+      "response": ["BTV", "low", "level two", "level three", "high", "set and checked"],
+      "label": "Auto Brake",
+      "validations": [
+        {
+          "when": { "responses": ["BTV"] },
+          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 1 }]
+        },
+        {
+          "when": { "responses": ["low"] },
+          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 5 }]
+        },
+        {
+          "when": { "responses": ["level two"] },
+          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 6 }]
+        },
+        {
+          "when": { "responses": ["level three"] },
+          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 7 }]
+        },
+        {
+          "when": { "responses": ["high"] },
+          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 8 }]
+        },
+        {
+          "when": { "responses": ["set and checked"] }
+        }
+      ]
+    },
+    {
+      "challenge": "baro_ref.ogg",
+      "response": ["set", "set and checked"],
+      "baro_confirmation": true,
+      "label": "Barometric Reference"
+    }
+  ],
+  "completion": "approach_checklist_completed.ogg"
+}

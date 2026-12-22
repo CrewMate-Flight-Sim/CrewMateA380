@@ -1,0 +1,111 @@
+{
+  "id": "reset_cl",
+  "name": "Reset Checklist",
+  "steps": [
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_CHECKLIST_LEFT)",
+      "on": "1 (>L:INI_ECAM_CHECKLIST_LEFT)",
+      "skip_delay": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_CHECKLIST_LEFT)",
+      "on": "0 (>L:INI_ECAM_CHECKLIST_LEFT)",
+      "expect": 0
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_TICK)",
+      "on": "1 (>L:INI_ECAM_TICK)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:INI_ECAM_TICK)",
+      "on": "1 (>L:INI_ECAM_TICK)",
+      "skip_verify": true,
+      "wait_ms": 3000,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:PUSH_ECAM_CLR)",
+      "on": "1 (>L:PUSH_ECAM_CLR)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
+      "read": "(L:PUSH_ECAM_CLR)",
+      "on": "1 (>L:PUSH_ECAM_CLR)",
+      "skip_verify": true,
+      "expect": 1
+    }
+  ]
+}
