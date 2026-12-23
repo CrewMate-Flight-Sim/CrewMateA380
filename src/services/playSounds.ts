@@ -31,30 +31,37 @@ export const isSoundPlaying = async (): Promise<boolean> => {
   }
 }
 
-const SOUND_POLL_INTERVAL_MS = 100
+const SOUND_POLL_INTERVAL_MS = 50
+const SOUND_START_TIMEOUT_MS = 400
 
-/** Resolves once the backend reports no sound is playing. */
-export const waitForSoundFinished = async (): Promise<void> => {
-  while (await isSoundPlaying()) await delay(SOUND_POLL_INTERVAL_MS)
+export const waitForSoundFinished = async (waitForStart = false): Promise<void> => {
+  if (waitForStart) {
+    const deadline = Date.now() + SOUND_START_TIMEOUT_MS
+    while (!(await isSoundPlaying()) && Date.now() < deadline) {
+      await delay(15)
+    }
+  }
+
+  while (await isSoundPlaying()) {
+    await delay(SOUND_POLL_INTERVAL_MS)
+  }
 }
 
-// Waits for anything already playing, so the line is never cut off or talked over
 export const playSoundAndWait = async (filename: string, options?: PlaySoundOptions): Promise<void> => {
-  await waitForSoundFinished()
+  await waitForSoundFinished(false)
   await playSound(filename, options)
-  await waitForSoundFinished()
+  await waitForSoundFinished(true)
 }
 
-/// Play a list of sound files back-to-back (silence-trimmed, gapless).
 export const playSoundSequence = async (filenames: string[], options?: PlaySoundOptions) => {
   try {
-    await waitForSoundFinished()
+    await waitForSoundFinished(false)
     const state = useSettingsStore.getState()
     const soundPack = options?.pack ?? state.soundPack
     const volume = options?.volume ?? state.soundVolume / 100
     const files = filenames.map((filename) => ({ filename, pack: soundPack }))
     await invoke("play_sound_sequence", { files, volume })
-    await waitForSoundFinished()
+    await waitForSoundFinished(true)
   } catch (error) {
     console.error("[PlaySounds] Failed to play sound sequence:", error)
   }

@@ -135,7 +135,7 @@ function handleReverserPhase(ls: LandingSequenceState, t: Telemetry, elapsed: nu
 }
 
 function handleDecelPhase(ls: LandingSequenceState, t: Telemetry, elapsed: number, now: number) {
-  const brakesApplied = t.brakeLeftPosition > 0.07 || t.brakeRightPosition > 0.07
+  const brakesApplied = t.brakeLeftPosition > 0.05 || t.brakeRightPosition > 0.05
   if (sawIndication(ls, brakesApplied && t.ias > 40, now)) {
     playSound("decel.ogg")
     completeLanding(ls)

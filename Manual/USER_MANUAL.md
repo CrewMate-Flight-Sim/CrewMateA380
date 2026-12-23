@@ -83,15 +83,15 @@ CrewMate does not take the key or button away from MSFS, so pick one that is not
 
 ### Assumptions
 
-This tutorial assumes you are parked at the gate with engines off. You are the Captain and PF (Pilot Flying); CrewMate acts as PM (Pilot Monitoring). You also must use the Airbus Block 7 Checklist with this aircraft. Future support for Block 2 is planned.
+This tutorial assumes you are parked at the gate with engines off. You are the Captain and PF (Pilot Flying); CrewMate acts as PM (Pilot Monitoring). You also must use the Airbus Block 7 Checklist with this aircraft. Other checklists (Airbus Block 2/Emirates/British Airways) aren't supported.
 
 ### Typical preflight timeline (example)
 
-- 50 min: Cockpit door and curtains opened.
-- 48 min: PM starts preliminary cockpit preparation and sets the parking brake, so the brake wear indicators can be checked on the walkaround.
-- 44 min: PM departs for external walkaround. PF starts cockpit preparation.
+- 60 min: Cockpit door and curtains opened.
+- 58 min: PM starts preliminary cockpit preparation and sets the parking brake, so the brake wear indicators can be checked on the walkaround.
+- 55 min: PM departs for external walkaround. PF starts cockpit preparation.
   ![Cockpit Preparation flow pattern](Images/COCKPIT%20PREPARATION%20FLOW%20PATTERN.png)
-- 35 min: PM returns and starts cockpit preparation on the right-hand side. The FO reports the walkaround: "all good, no issues found", or each worn tyre or brake by gear (nose, left main, right main) followed by "we need maintenance". Worn means red on the EFB maintenance page.
+- 40 min: PM returns and starts cockpit preparation on the right-hand side. The FO reports the walkaround: "all good, no issues found", or each worn tyre or brake by gear (nose, left main, right main) followed by "we need maintenance". Worn means red on the EFB maintenance page.
 - 25 min: PF conducts the departure briefing (enter takeoff data in the Takeoff Performance window, including the departure **Runway**, which the FO reads back on the LINE-UP checklist, and the **Flaps** set in the FMS, which the FO sets in the AFTER START flow and checks on the TAXI checklist). With Flaps left empty the FO says "check flaps" and does not move the lever. The plan keeps its values between flights, so check the flaps each time.
 - 20 min: PF calls for the COCKPIT PREPARATION checklist.
 - 5 min: PM closes the table, and a reminder to start the APU is shown.
@@ -99,13 +99,13 @@ This tutorial assumes you are parked at the gate with engines off. You are the C
 
 The before start flow takes TCAS out of standby and sets the transponder mode, then **leaves the SURV page open on the MCDU on purpose**. The ALT RPTG, ADS-B RPTG and ADS-B TRAFFIC pushbuttons on that page cannot be operated from outside the aircraft, so the FO cannot press them — set them yourself while the page is up.
 
-> **The FO is outside between T-44 and T-35.** While away on the walkaround the FO does not answer any command, and an **FO outside** indicator is shown. Ground engineer calls and the preflight timer still work, because the ground engineer is a different person on the interphone.
+> **The FO is outside between T-55 and T-40.** While away on the walkaround the FO does not answer any command, and an **FO outside** indicator is shown. Ground engineer calls and the preflight timer still work, because the ground engineer is a different person on the interphone.
 
 ![Before Start flow pattern](Images/BEFORE%20START%20FLOW%20PATTERN.png)
 
 ### Pushback and Engine Start
 
-- Announce each engine start (e.g., "Starting engine one").
+- Announce each engine start (e.g., "Starting engines one and two" as in the A380 they are started in pairs).
 - When ignition is set to NORMAL, PF and PM will start the AFTER START flow pattern. If anti‑ice will be used, flaps may be left as required.
 - After the AFTER START flow, call for the AFTER START checklist.
 
@@ -186,7 +186,7 @@ The before start flow takes TCAS out of standby and sets the transponder mode, t
 
 ### Securing the Aircraft
 
-- After the last passenger leaves (if securing the aircraft), call for the SECURING THE AIRCRAFT checklist.
+- After the last passenger leaves (if securing the aircraft), call for the SECURE FLOW and SECURING THE AIRCRAFT checklist.
 - The shutdown flow returns TCAS and the transponder to standby.
 
 ---
@@ -234,7 +234,7 @@ Where a command takes a number, say it naturally: "two seven zero", "three hundr
 
 | Say         | What happens                                                      |
 | ----------- | ----------------------------------------------------------------- |
-| "Gear down" | Lowers the landing gear. **Speed must be at or below 255 knots.** |
+| "Gear down" | Lowers the landing gear. **Speed must be at or below 250 knots.** |
 | "Gear up"   | Raises the landing gear.                                          |
 
 ### Flaps
@@ -329,7 +329,7 @@ The FO reads the altitude back — "go around altitude, four thousand, feet set"
 
 ### Wipers
 
-Wipers are refused above 230 knots unless you are selecting OFF.
+Wipers are refused above 250 knots unless you are selecting OFF.
 
 | Say           | What happens     |
 | ------------- | ---------------- |
@@ -339,14 +339,17 @@ Wipers are refused above 230 knots unless you are selecting OFF.
 
 ### Engines and APU
 
-| Say                                                                                           | What happens                                              |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| "Starting engine one" / "Starting engine number one" / "Starting one" / "Starting number one" | You announce the start; the FO acknowledges with "check". |
-| "Starting engine two" / "Starting engine number two" / "Starting two" / "Starting number two" | You announce the start; the FO acknowledges with "check". |
-| "Start engine two"                                                                            | Starts engine 2 and runs the after start flow for it.     |
-| "Shutdown engine one"                                                                         | Shuts down engine 1.                                      |
-| "Shutdown engine two"                                                                         | Shuts down engine 2.                                      |
-| "Start the apu" / "Start apu"                                                                 | Starts the APU.                                           |
+| Say                               | What happens                                                 |
+| --------------------------------- | ------------------------------------------------------------ |
+| "Starting engines one and two"    | You announce the start; the FO acknowledges with "check".    |
+| "Starting engines three and four" | You announce the start; the FO acknowledges with "check".    |
+| "Starting engines one and four"   | You announce the start; the FO acknowledges with "check".    |
+| "Starting engines two and three"  | You announce the start; the FO acknowledges with "check".    |
+| "Start engines one and four"      | Starts engines 1 and 4 and runs the after start flow for it. |
+| "Start engines two and three"     | Starts engines 2 and 3 and runs the after start flow for it. |
+| "Shutdown engines one and four"   | Shuts down engines 1 and 4.                                  |
+| "Shutdown engine two and three"   | Shuts down engine 2 and 3.                                   |
+| "Start the apu" / "Start apu"     | Starts the APU.                                              |
 
 ### Cabin and Doors
 
@@ -505,7 +508,7 @@ Run silently — the FO checks signs on or auto, spoilers armed, flaps and gear 
 
 **The FO ignores everything I say before departure**
 
-- Between T-44 and T-35 on the preflight timer the FO is outside on the walkaround and does not answer. The **FO outside** indicator is shown while this is the case. Ground engineer calls still work.
+- Between T-55 and T-40 on the preflight timer the FO is outside on the walkaround and does not answer. The **FO outside** indicator is shown while this is the case. Ground engineer calls still work.
 
 **The FO keeps repeating the challenge**
 

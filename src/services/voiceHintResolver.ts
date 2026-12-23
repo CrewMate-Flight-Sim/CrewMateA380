@@ -180,14 +180,14 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
       title: parked ? "Securing" : "Parking",
       phrases: parked
         ? secureFlowDone
-          ? ["secure checklist"]
-          : ["secure the aircraft", "secure checklist"]
+          ? ["securing the aircraft checklist"]
+          : ["secure the aircraft", "securing the aircraft checklist"]
         : ["parking checklist", "cabin crew disarm slides"]
     }
   }
 
   // After landing
-  if (lastFl === "after_landing" && ias <= TAXI_MAX_IAS) {
+  if ((lastFl === "after_landing" || lastFl === "shutdown_engi" || lastFl === "shutdown_engo") && ias <= TAXI_MAX_IAS) {
     const running = enginesWith(t, "running")
     const phrases: string[] = []
 

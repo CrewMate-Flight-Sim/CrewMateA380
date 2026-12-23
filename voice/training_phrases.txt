@@ -124,7 +124,7 @@ before takeoff procedure
 approach checklist
 landing checklist
 parking checklist
-secure aircraft checklist
+securing the aircraft checklist
 cancel checklist
 
 # ── Prepare / engines / APU ───────────────────────────────────────────────────
