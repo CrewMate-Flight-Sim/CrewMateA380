@@ -10,6 +10,7 @@
     {
       "challenge": "auto_brake.ogg",
       "response": ["BTV", "low", "level two", "level three", "high", "set and checked"],
+      "incorrect": "are_you_sure.ogg",
       "label": "Auto Brake",
       "validations": [
         {

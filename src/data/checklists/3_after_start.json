@@ -79,7 +79,6 @@
     },
     {
       "challenge": "pitch_trim.ogg",
-      "incorrect": "are_you_sure.ogg",
       "response": ["takeoff", "set and checked"],
       "label": "Pitch Trim"
     },
