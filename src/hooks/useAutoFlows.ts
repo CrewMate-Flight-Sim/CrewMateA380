@@ -1,10 +1,23 @@
 import { useEffect, useRef } from "react"
 
+import { setLvar } from "@/API/simvarApi"
 import { useTelemetryTick } from "@/hooks/useTelemetryTick"
+import { delay } from "@/lib/utils"
 import { executeFlow } from "@/services/flowRunner"
 import { useFlowStore } from "@/store/flowStore"
 import { useGoAroundStore } from "@/store/goAroundStore"
 import { useTelemetryStore } from "@/store/telemetryStore"
+
+const ET = "INI_CLOCK_RUN_STATE"
+const ET_RUN = 0
+const ET_RST = 2
+const ET_RESET_MS = 500
+
+async function startElapsedTime() {
+  if (!(await setLvar(ET_RST, ET, "clock ET"))) return
+  await delay(ET_RESET_MS)
+  await setLvar(ET_RUN, ET, "clock ET")
+}
 
 // Auto flows fire once per phase; the ground/airborne transitions re-arm them
 interface TriggeredFlags {
@@ -16,6 +29,7 @@ interface TriggeredFlags {
   climbTenK: boolean
   descTenK: boolean
   shutdown: boolean
+  clockStart: boolean
 }
 
 interface PrevValues {
@@ -23,6 +37,7 @@ interface PrevValues {
   flapsIndex: number
   spoilersArmed: number
   landingGear: number
+  parkingBrake: number
   alt: number
   mixture1: number
   mixture2: number
@@ -40,7 +55,8 @@ export function useAutoFlows() {
     afterLanding: false,
     climbTenK: false,
     descTenK: false,
-    shutdown: false
+    shutdown: false,
+    clockStart: false
   })
 
   const prev = useRef<PrevValues>({
@@ -48,6 +64,7 @@ export function useAutoFlows() {
     flapsIndex: 0,
     spoilersArmed: 0,
     landingGear: 1,
+    parkingBrake: 1,
     alt: 0,
     mixture1: 1,
     mixture2: 1,
@@ -82,6 +99,7 @@ export function useAutoFlows() {
       prev.current.flapsIndex = t.flapsIndex ?? 0
       prev.current.spoilersArmed = t.spoilersArmed ?? 0
       prev.current.landingGear = t.landingGear ?? 1
+      prev.current.parkingBrake = t.parkingBrake ?? 1
       prev.current.alt = t.alt ?? 0
       prev.current.thrustLeverClb = t.thrustLeverClb ?? 0
       prev.current.mixture1 = t.mixture1 ?? 1
@@ -112,6 +130,11 @@ export function useAutoFlows() {
       fl.packsOn = false
       fl.climbTenK = false
       fl.descTenK = false
+    }
+
+    if (!fl.clockStart && t.onGround && t.beacon === 0 && p.parkingBrake === 1 && t.parkingBrake === 0) {
+      fl.clockStart = true
+      void startElapsedTime()
     }
 
     if (!isRunning) {
@@ -167,6 +190,7 @@ export function useAutoFlows() {
         t.mixture4 === 0
       ) {
         fl.shutdown = true
+        fl.clockStart = false
         executeFlow("shutdown")
       }
     }
@@ -176,6 +200,7 @@ export function useAutoFlows() {
     p.flapsIndex = t.flapsIndex ?? 0
     p.spoilersArmed = t.spoilersArmed ?? 0
     p.landingGear = t.landingGear ?? 1
+    p.parkingBrake = t.parkingBrake ?? 1
     p.alt = t.alt ?? 0
     p.mixture1 = t.mixture1 ?? 1
     p.mixture2 = t.mixture2 ?? 1

@@ -201,12 +201,6 @@
     {
       "label": "Clock",
       "read": "(L:INI_CLOCK_RUN_STATE)",
-      "on": "2 (>L:INI_CLOCK_RUN_STATE)",
-      "expect": 2
-    },
-    {
-      "label": "Clock",
-      "read": "(L:INI_CLOCK_RUN_STATE)",
       "on": "1 (>L:INI_CLOCK_RUN_STATE)",
       "expect": 1
     },

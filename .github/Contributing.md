@@ -57,6 +57,39 @@ crewmate-core = { path = "../../CrewMate-Core/crates/crewmate-core" }
 
 `npm run tauri dev` then builds against your checkout. While the file exists, `src-tauri/Cargo.lock` points at your local path, so don't commit it in that state. Delete the file afterwards; the next build puts the lock back on the pinned tag. Never ship a build made that way.
 
+## FMS Relay add-on
+
+`fms-relay/` is the optional MSFS 2024 add-on that fills the Takeoff Plan from the A380's FMS. It is plain JavaScript, separate from the app: you only need to build it when you change it.
+
+How it works
+
+- It is an app on the MSFS tablet, started with the tablet, whether or not the user opens it.
+- Every 5 seconds it asks the aircraft for its takeoff data over the sim's communication bus (`XCheckAvionicsRequest`), and on the ground every 15 seconds for the runway (`ReqFmsProcedures`). It only reads; nothing in the FMS is changed.
+- It writes the answers to `L:CREWMATE_FMS_*` variables. LVars hold numbers only, so the runway is encoded: 27 = 270, 27L = 271, 27C = 272, 27R = 273, none = 0.
+- CrewMate reads those variables (`SIM_VARS` in `src/hooks/useSimConnection.ts`) and fills the plan in `src/hooks/useFmsTakeoff.ts`. `REPLIES` counts up with every answer, so the app can tell live data from old data.
+
+Build
+
+1. Install the MSFS 2024 SDK **with its samples**. The build uses the tablet API in `Samples/DevmodeProjects/EFB`. `MSFS_SDK` must point to the 2024 SDK.
+2. Run `npm install` if you haven't yet, then:
+
+```bash
+npm run relay:build
+```
+
+This creates the package folder `fms-relay/dist/crewmate-fms-relay` and the zip for users, `crewmate-fms-relay-<version>.zip`, next to it.
+
+Test
+
+1. Close MSFS and copy `fms-relay/dist/crewmate-fms-relay` into your Community folder. Replacing the package while MSFS runs makes the sim drop it until the next restart.
+2. Start MSFS, load the A380 and open **CrewMate Relay** on the MSFS tablet. It shows the values it reads.
+3. Run `npm run tauri dev` and check that the Takeoff Plan matches the FMS.
+
+Release (repo owners)
+
+The publish workflow does not build the add-on. When it changed, raise `VERSION` in `fms-relay/build.mjs` and build it. Attach the zip to every GitHub release by hand, changed or not, so users find it on the latest one.
+
+
 Updating the CrewMate-Core version (repo owners)
 
 1. Read the [CrewMate-Core changelog](https://github.com/CrewMate-Flight-Sim/CrewMate-Core/blob/main/CHANGELOG.md) between the pinned tag and the new one. A new major version can need changes here.
@@ -85,6 +118,7 @@ To try an engine build that isn't released yet, build it in CrewMate-Voice and s
 
 ## Commands reference
 
+- `relay:build` — Build the optional FMS Relay add-on and its zip into `fms-relay/dist`. Needs the MSFS 2024 SDK samples.
 - `format` — Run Prettier across the entire repo to apply formatting, then run `cargo fmt` to format Rust code in `src-tauri`.
 - `format:check` — Run Prettier in check mode (fails if formatting is needed) and run `cargo fmt -- --check` to validate Rust formatting.
 - `format:frontend` — Run Prettier only on frontend JavaScript/TypeScript files.
@@ -112,6 +146,7 @@ npm run check
 - Voice code: `src/voice/`
 - Native/Tauri: this app's config and windows in `src-tauri/`; shared backend logic in [CrewMate-Core](https://github.com/CrewMate-Flight-Sim/CrewMate-Core)
 - Voice grammar and training phrases: `voice/`
+- FMS Relay add-on for MSFS: `fms-relay/
 
 ## Pull Request process and checklist
 

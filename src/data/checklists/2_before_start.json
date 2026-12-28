@@ -29,7 +29,8 @@
             { "type": "simvar", "var": "(L:INI_DOOR15_ARMED)", "expected": 1 }
           ]
         }
-      ]
+      ],
+      "copilot_response": "closed_armed.ogg"
     },
     {
       "challenge": "parking_brake.ogg",

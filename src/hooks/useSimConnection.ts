@@ -26,6 +26,7 @@ export const SIM_VARS = [
   { key: "landingGear", expression: "(L:INI_GEAR_HANDLE_STATUS)" },
   { key: "brakeLeftPosition", expression: "(A:BRAKE LEFT POSITION,Position)" },
   { key: "parkingBrake", expression: "(A:BRAKE PARKING INDICATOR,Bool)" },
+  { key: "beacon", expression: "(L:INI_LIGHTS_BEACON)" },
   { key: "taxiLight", expression: "(L:INI_LIGHTS_NOSE)" },
   { key: "brakeRightPosition", expression: "(A:BRAKE RIGHT POSITION,Position)" },
   { key: "aileronDeflection", expression: "(A:AILERON LEFT DEFLECTION, Radians)" },
@@ -63,7 +64,16 @@ export const SIM_VARS = [
   { key: "locDeviation", expression: "(L:INI_LOC_DEV)" },
   { key: "glideDeviation", expression: "(L:INI_GS_DEV)" },
   { key: "locValid", expression: "(L:INI_LOC_VALID)" },
-  { key: "iniChecklistVersion", expression: "(L:INI_CHECKLIST_VERSION)" }
+  { key: "iniChecklistVersion", expression: "(L:INI_CHECKLIST_VERSION)" },
+  { key: "fmsReplies", expression: "(L:CREWMATE_FMS_REPLIES)" },
+  { key: "fmsV1", expression: "(L:CREWMATE_FMS_V1)" },
+  { key: "fmsVr", expression: "(L:CREWMATE_FMS_VR)" },
+  { key: "fmsV2", expression: "(L:CREWMATE_FMS_V2)" },
+  { key: "fmsFlaps", expression: "(L:CREWMATE_FMS_FLAPS)" },
+  { key: "fmsThrust", expression: "(L:CREWMATE_FMS_THR)" },
+  { key: "fmsPacks", expression: "(L:CREWMATE_FMS_PACKS)" },
+  { key: "fmsAntiIce", expression: "(L:CREWMATE_FMS_ANTI_ICE)" },
+  { key: "fmsRunway", expression: "(L:CREWMATE_FMS_RUNWAY)" }
 ] as const satisfies readonly { key: string; expression: string }[]
 
 const RETRY_INTERVAL_MS = 5000

@@ -25,6 +25,21 @@
 - **Set up Windows Speech Recognition once** before using the Voice Trainer. The trainer teaches Windows your voice, and Windows needs an existing speech profile to train. If the setup has never been run, there is no profile and training cannot start.
 - To use the trainer app, set your Display Language to EN‑US while training (you can change it back afterward).
 
+### FMS Relay Add-on (optional)
+
+The CrewMate FMS Relay is a small MSFS add-on that fills the Takeoff Plan from the FMS: V1, VR, V2, flaps, thrust, packs, anti ice and the departure runway. Without it, CrewMate works the same and you type the plan yourself.
+
+1. Download `crewmate-fms-relay` (.zip) from the CrewMate release page.
+2. Extract it and copy the `crewmate-fms-relay` folder into your MSFS 2024 Community folder.
+3. Restart MSFS.
+
+There is nothing to set up. To check it, open **CrewMate Relay** on the MSFS tablet: it shows **Receiving FMS data** and the values it reads once the A380 is loaded.
+
+- The runway is filled as soon as it is selected in the FMS. The rest is filled once the FMS has V1, VR, V2 and the takeoff flaps.
+- A value you change in the Takeoff Plan stays until the FMS changes. The window shows **From FMS** or **Differs from the FMS**.
+- The FMS has one option for packs OFF and APU. CrewMate fills it as OFF, and keeps **APU TO PACK** if you selected it.
+- Landing data is not filled. Enter it in the Landing Plan.
+
 ### Voice Modes
 
 CrewMate A380 supports two voice recognition modes, chosen with **Voice mode** in Settings:
@@ -92,7 +107,7 @@ This tutorial assumes you are parked at the gate with engines off. You are the C
 - 55 min: PM departs for external walkaround. PF starts cockpit preparation.
   ![Cockpit Preparation flow pattern](Images/COCKPIT%20PREPARATION%20FLOW%20PATTERN.png)
 - 40 min: PM returns and starts cockpit preparation on the right-hand side. The FO reports the walkaround: "all good, no issues found", or each worn tyre or brake by gear (nose, left main, right main) followed by "we need maintenance". Worn means red on the EFB maintenance page.
-- 25 min: PF conducts the departure briefing (enter takeoff data in the Takeoff Performance window, including the departure **Runway**, which the FO reads back on the LINE-UP checklist, and the **Flaps** set in the FMS, which the FO sets in the AFTER START flow and checks on the TAXI checklist). With Flaps left empty the FO says "check flaps" and does not move the lever. The plan keeps its values between flights, so check the flaps each time.
+- 25 min: PF conducts the departure briefing (enter takeoff data in the Takeoff Performance window, including the departure **Runway**, which the FO reads back on the LINE-UP checklist, and the **Flaps** set in the FMS, which the FO sets in the AFTER START flow and checks on the TAXI checklist). With Flaps left empty the FO says "check flaps" and does not move the lever. The plan keeps its values between flights, so check the flaps each time. The optional [FMS Relay add-on](#fms-relay-add-on-optional) fills this window from the FMS.
 - 20 min: PF calls for the COCKPIT PREPARATION checklist.
 - 5 min: PM closes the table, and a reminder to start the APU is shown.
 - 1 min: CrewMate closes the cockpit door. PF and PM perform before start flow, after that PF calls for the BEFORE START checklist.
@@ -180,7 +195,7 @@ The before start flow takes TCAS out of standby and sets the transponder mode, t
 - Shutting down the engines will trigger the Parking flow.
 - After the Parking flow pattern completes, PF calls for the PARKING checklist.
 
-> **Engine shutdown is held for five minutes after landing.** With **3 minutes cool down** enabled, asking the FO to shut an engine down before the cooling period has elapsed is refused with "three minutes not passed". The countdown starts automatically at the 70 knot call.
+> **Engine shutdown is held for three minutes after landing.** With **3 minutes cool down** enabled, asking the FO to shut an engine down before the cooling period has elapsed is refused with "three minutes not passed". The countdown starts automatically at the 70 knot call.
 
 ![Parking flow pattern](Images/PARKING%20FLOW%20PATTERN.png)
 
@@ -212,7 +227,8 @@ Where a command takes a number, say it naturally: "two seven zero", "three hundr
 | "Runway entry procedure" / "Clear to line up"                              | Before Takeoff flow                                    |
 | "Takeoff"                                                                  | Takeoff flow                                           |
 | "Flight controls check"                                                    | Flight controls sequence, then the Taxi checklist hint |
-| "Start engine two"                                                         | Starts engine 2 (single-engine taxi start)             |
+| "Start engine one and four"                                                | Starts engines 1 and 4 (twin engine taxi start #1)     |
+| "Start engine two and three"                                               | Starts engines 2 and 3 (twin engine taxi start #2)     |
 
 ### Launching Checklists by Voice
 
@@ -227,7 +243,7 @@ Where a command takes a number, say it naturally: "two seven zero", "three hundr
 | "Approach checklist"                                      | APPROACH                    |
 | "Landing checklist"                                       | LANDING                     |
 | "Parking checklist"                                       | PARKING                     |
-| "Secure aircraft checklist"                               | SECURING THE AIRCRAFT       |
+| "Securing the aircraft checklist"                         | SECURING THE AIRCRAFT       |
 | "Cancel checklist" / "Stop checklist" / "Abort checklist" | Aborts the active checklist |
 
 ### Gear
@@ -244,10 +260,10 @@ The FO will confirm speed limits before moving flaps while airborne.
 | Say           | Flap Setting        | Max Speed |
 | ------------- | ------------------- | --------- |
 | "Flaps zero"  | Flaps 0 (retracted) | —         |
-| "Flaps one"   | Flaps 1             | 255 kts   |
-| "Flaps two"   | Flaps 2             | 212 kts   |
-| "Flaps three" | Flaps 3             | 195 kts   |
-| "Flaps full"  | Flaps Full          | 186 kts   |
+| "Flaps one"   | Flaps 1             | 263 kts   |
+| "Flaps two"   | Flaps 2             | 220 kts   |
+| "Flaps three" | Flaps 3             | 196 kts   |
+| "Flaps full"  | Flaps Full          | 182 kts   |
 
 ### Autopilot
 
@@ -430,24 +446,26 @@ The answers that carry numbers — speeds, altimeter settings, minimums, the run
 
 | Item                      | Say                                                                                                                                                               |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows and doors         | "closed and armed" - verified against door slide status                                                                                                           |
 | Parking Brake             | "set" — verified against the parking brake                                                                                                                        |
 | Takeoff Speeds and Thrust | "V1 \_\_\_ VR \_\_\_ V2 \_\_\_ flex \_\_" or "V1 \_\_\_ VR \_\_\_ V2 \_\_\_ toga" — all three speeds and the thrust setting must be said; the FO reads them back. |
 | Beacon                    | _auto_ — checked against the beacon switch                                                                                                                        |
 
 ### After Start
 
-| Item     | Say                                          |
-| -------- | -------------------------------------------- |
-| Anti Ice | "engines on" / "engines on wings on" / "off" |
+| Item       | Say                                          |
+| ---------- | -------------------------------------------- |
+| Anti Ice   | "engines on" / "engines on wings on" / "off" |
+| Pitch Trim | "takeoff"                                    |
 
 ### Taxi
 
-| Item            | Say                                                                   |
-| --------------- | --------------------------------------------------------------------- |
-| Flight Controls | "checked"                                                             |
-| Flap Settings   | "config one plus f" / "config two" / "config three"                   |
-| Radar           | "on"                                                                  |
-| Signs           | _auto_ — seat belts, no smoking and no mobile must each be ON or AUTO |
+| Item            | Say                                                       |
+| --------------- | --------------------------------------------------------- |
+| Flight Controls | "checked"                                                 |
+| Flap Settings   | "config one plus f" / "config two" / "config three"       |
+| Radar           | "on"                                                      |
+| Signs           | _auto_ — seat belts and no mobile must each be ON or AUTO |
 
 ### Departure Change
 
@@ -462,6 +480,7 @@ The answers that carry numbers — speeds, altimeter settings, minimums, the run
 
 | Item           | Say                                                                                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cabin Crew     | "advised"                                                                                                                                            |
 | Takeoff Runway | The runway, then "confirmed" — e.g. "zero nine left confirmed". "Left", "right", "center" and "centre" are understood; the FO reads the runway back. |
 | Packs Settings | "on" / "on supplied by apu" / "off"                                                                                                                  |
 
@@ -469,10 +488,9 @@ The answers that carry numbers — speeds, altimeter settings, minimums, the run
 
 | Item                 | Say                                                                                                     |
 | -------------------- | ------------------------------------------------------------------------------------------------------- |
-| Barometric Reference | "altimeter \_\_\_\_ set" / "QNH \_\_\_\_ set" / "\_\_\_\_ set" / "set" — the FO reads the setting back. |
 | Minimums Reference   | "baro \_\_\_ feet" or "radio \_\_\_ feet"                                                               |
-| Runway Condition     | "dry" / "wet" / "compacted snow" / "snow" / "slippery" / "standing water" / "slush" / "ice"             |
-| Auto Brake           | "medium" / "brake medium" / "BTV" — checked against the FMA.                                            |
+| Auto Brake           | "BTV" / "low" / "level 2" / "level 3" / "high" — checked against the selector.                          |
+| Barometric Reference | "altimeter \_\_\_\_ set" / "QNH \_\_\_\_ set" / "\_\_\_\_ set" / "set" — the FO reads the setting back. |
 
 ### Landing
 
@@ -509,6 +527,11 @@ Run silently — the FO checks signs on or auto, spoilers armed, flaps and gear 
 **The FO ignores everything I say before departure**
 
 - Between T-55 and T-40 on the preflight timer the FO is outside on the walkaround and does not answer. The **FO outside** indicator is shown while this is the case. Ground engineer calls still work.
+
+**The Takeoff Plan doesn't fill from the FMS**
+
+- This needs the optional [FMS Relay add-on](#fms-relay-add-on-optional). Open **CrewMate Relay** on the MSFS tablet. If the app is missing, check that the `crewmate-fms-relay` folder is in your Community folder and restart MSFS.
+- If it shows **Receiving FMS data**, check that V1, VR, V2 and the takeoff flaps are entered in the FMS.
 
 **The FO keeps repeating the challenge**
 

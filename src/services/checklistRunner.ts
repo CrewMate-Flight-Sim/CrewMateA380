@@ -226,6 +226,17 @@ class ChecklistRunner {
     try {
       await pressEcamButton("INI_ECAM_CHECKLIST_LEFT", "ECAM checklist")
       await delay(300)
+
+      if (checklist.id === "departure_change") {
+        const { lastCompletedChecklistId } = useVoiceHintProgressStore.getState()
+        const downPresses = lastCompletedChecklistId === "after_start" ? 2 : lastCompletedChecklistId === "taxi" ? 1 : 0
+
+        for (let i = 0; i < downPresses; i++) {
+          await pressEcamButton("INI_ECAM_WHEEL_L_MINUS_COMMAND", "ECAM down")
+          await delay(200)
+        }
+      }
+
       await pressEcamButton("INI_ECAM_TICK", "ECAM tick")
       await delay(300)
 

@@ -21,10 +21,12 @@ import { useSettingsStore } from "@/store/settingsStore"
 import { useTelemetryStore } from "@/store/telemetryStore"
 
 import "./App.css"
+import { useFmsTakeoff } from "./hooks/useFmsTakeoff"
 
 function App() {
   useSimConnection()
   useBaroSync()
+  useFmsTakeoff()
 
   const status = useTelemetryStore((state) => state.status)
   const connected = status === "connected"

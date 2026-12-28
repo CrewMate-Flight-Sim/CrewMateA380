@@ -154,6 +154,7 @@ $phrases = @{
     "starting_engines_23"                       = "Starting engines two and three"
     "windows_doors"                             = "Windows and doors"
     "pitch_trim"                                = "Pitch trim"
+    "closed_armed"                              = "Closed and armed"
 }
 
 # Find Python automatically
