@@ -199,6 +199,8 @@ const DEVIATION_REARM_MS = 5000
 const LOC_DOTS_LIMIT = 0.25
 // Half a dot is called on every small wobble of the diamond
 const GLIDE_DOTS_LIMIT = 1
+// The glideslope signal is unreliable this close to the runway, and the PF is looking outside
+const GLIDE_MIN_RA = 100
 
 const DEVIATION_SOUNDS: Record<DeviationCall, string> = {
   speed: "speed.ogg",
@@ -219,7 +221,7 @@ function exceededDeviations(t: Telemetry): Record<DeviationCall, boolean> {
     bank: Math.abs(t.bankDegrees) > 6,
     pitch: pitchUp > 7 || pitchUp < -3,
     loc: lsValid && Math.abs(t.locDeviation) > LOC_DOTS_LIMIT,
-    glide: lsValid && Math.abs(t.glideDeviation) > GLIDE_DOTS_LIMIT
+    glide: lsValid && t.radioAlt >= GLIDE_MIN_RA && Math.abs(t.glideDeviation) > GLIDE_DOTS_LIMIT
   }
 }
 
