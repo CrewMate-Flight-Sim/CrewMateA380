@@ -123,8 +123,8 @@ export const DISCRETE_COMMAND_MAP: Record<string, CommandHandler> = {
   i_have_ctrl: () => playSound("you_have_ctrl.ogg"),
 
   // ── Lights ────────────────────────────────────────────────────────────────
-  landing_lights_on: ack(() => setLandingLights(1)),
-  landing_lights_off: ack(() => setLandingLights(0)),
+  landing_lights_on: ack(() => setLandingLights(0)),
+  landing_lights_off: ack(() => setLandingLights(1)),
   takeoff_lights_on: ack(() => setTaxiLights(0)),
   taxi_lights_on: ack(() => setTaxiLights(1)),
   taxi_lights_off: ack(() => setTaxiLights(2)),
