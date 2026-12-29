@@ -1,9 +1,12 @@
-import { readSimvar } from "@/API/simvarApi"
-import { FO_MFD_PAGE, FoMfd } from "@/services/foMfd"
+import { readSimvar } from "@/api/simvarApi"
+import { delay } from "@/lib/utils"
+import { FO_MFD_PAGE, FoMfd } from "@/services/foMfd/foMfd"
 
 const SURV_PAGE = 91
 const XPDR_MODE = "(L:INI_TCAS_STBY_STATE)"
 const XPDR_STANDBY = 0
+const STANDBY_CHECKS = 5
+const STANDBY_CHECK_DELAY_MS = 300
 
 const DEFAULT_SETTINGS_BUTTON = { x: 664, y: 872 }
 const DEFAULT_SETTINGS_CONFIRM = { x: 660, y: 903 }
@@ -19,7 +22,12 @@ export async function selectXpdrStandby(): Promise<boolean> {
   // In standby this button turns everything back on
   if ((await readSimvar(XPDR_MODE)) === XPDR_STANDBY) return true
   if (!(await clickOnSurvPage("XPDR standby", [XPDR_STBY_BUTTON]))) return false
-  return (await readSimvar(XPDR_MODE)) === XPDR_STANDBY
+  // The aircraft can take a moment to report the new mode after the click
+  for (let check = 0; check < STANDBY_CHECKS; check++) {
+    if ((await readSimvar(XPDR_MODE)) === XPDR_STANDBY) return true
+    await delay(STANDBY_CHECK_DELAY_MS)
+  }
+  return false
 }
 
 async function clickOnSurvPage(name: string, buttons: { x: number; y: number }[]): Promise<boolean> {

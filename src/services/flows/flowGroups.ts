@@ -1,4 +1,4 @@
-import { ALL_FLOWS } from "@/services/flowLoader"
+import { ALL_FLOWS } from "@/services/flows/flowLoader"
 import type { Telemetry } from "@/store/telemetryStore"
 import type { Flow } from "@/types/flow"
 
@@ -26,7 +26,7 @@ const PHASES: { id: FlowPhase; label: string; flowIds: string[] }[] = [
   {
     id: "arrival",
     label: "After landing",
-    flowIds: ["after_landing", "shutdown_engi", "shutdown_engo", "shutdown", "reset_cl"]
+    flowIds: ["after_landing", "shutdown_engi", "shutdown_engo", "shutdown", "secure", "reset_cl"]
   }
 ]
 

@@ -1,6 +1,6 @@
-import { simvarGet } from "@/API/simvarApi"
+import { simvarGet } from "@/api/simvarApi"
 import { delay } from "@/lib/utils"
-import { playSound, playSoundSequence } from "@/services/playSounds"
+import { playSound, playSoundSequence } from "@/services/audio/playSounds"
 
 // The A380 EFB maintenance page marks a gear's tyres as worn when its animation state hits 2
 const TYRE_WORN = 2
