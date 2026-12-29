@@ -609,9 +609,13 @@
       <item>advised<tag>out.pid="advised";</tag></item>
       <item>btv<tag>out.pid="btv";</tag></item>
       <item>low<tag>out.pid="brklo"</tag></item>
-      <item>level 2<tag>out.pid="brk2"</tag></item>
-      <item>level 3<tag>out.pid="brk3"</tag></item>
-       <item>high<tag>out.pid="brkhi"</tag></item>
+      <item>level two<tag>out.pid="brk2"</tag></item>
+      <item>level three<tag>out.pid="brk3"</tag></item>
+      <item>high<tag>out.pid="brkhi"</tag></item>
+      <item>brake low<tag>out.pid="brklo"</tag></item>
+      <item>brake two<tag>out.pid="brk2"</tag></item>
+      <item>brake three<tag>out.pid="brk3"</tag></item>
+      <item>brake high<tag>out.pid="brkhi"</tag></item>
       <item>engines on<tag>out.pid="engines_on";</tag></item>
       <item>engines on wings on<tag>out.pid="engines_on_wings_on";</tag></item>
       <item>on supplied by apu<tag>out.pid="on_supplied_by_apu";</tag></item>

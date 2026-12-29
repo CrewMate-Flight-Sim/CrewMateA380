@@ -9,32 +9,85 @@
     },
     {
       "challenge": "auto_brake.ogg",
-      "response": ["BTV", "low", "level two", "level three", "high", "set and checked"],
+      "response": [
+        "BTV",
+        "low",
+        "brake low",
+        "level two",
+        "brake two",
+        "level three",
+        "brake three",
+        "high",
+        "brake high",
+        "set and checked"
+      ],
       "incorrect": "are_you_sure.ogg",
       "label": "Auto Brake",
       "validations": [
         {
-          "when": { "responses": ["BTV"] },
-          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 1 }]
+          "when": {
+            "responses": ["BTV"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 1
+            }
+          ]
         },
         {
-          "when": { "responses": ["low"] },
-          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 5 }]
+          "when": {
+            "responses": ["low", "brake low"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 5
+            }
+          ]
         },
         {
-          "when": { "responses": ["level two"] },
-          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 6 }]
+          "when": {
+            "responses": ["level two", "brake two"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 6
+            }
+          ]
         },
         {
-          "when": { "responses": ["level three"] },
-          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 7 }]
+          "when": {
+            "responses": ["level three", "brake three"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 7
+            }
+          ]
         },
         {
-          "when": { "responses": ["high"] },
-          "checks": [{ "type": "simvar", "var": "(L:INI_AUTOBRAKE_LEVEL)", "expected": 8 }]
+          "when": {
+            "responses": ["high", "brake high"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 8
+            }
+          ]
         },
         {
-          "when": { "responses": ["set and checked"] }
+          "when": {
+            "responses": ["set and checked"]
+          }
         }
       ]
     },
