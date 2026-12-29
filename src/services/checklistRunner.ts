@@ -18,6 +18,8 @@ import { executeFlow } from "./flowRunner"
 // ---------------------------------------------------------------------------
 
 const AUTO_CHECK_RETRY_DELAY = 2000
+// More rows than any ECAM checklist has, the cursor stops at the last one
+const ECAM_ROWS_TO_BOTTOM = 12
 
 const NUMBER_WORD_PATTERN = `(?:zero|one|two|three|four|five|six|seven|eight|nine|niner|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)`
 const NUMBER_WORDS_RE = new RegExp(`\\b${NUMBER_WORD_PATTERN}(?:[\\s-]+${NUMBER_WORD_PATTERN}){0,3}\\b`, "i")
@@ -189,6 +191,8 @@ async function findPassingRule(
 
 class ChecklistRunner {
   private abortController: AbortController | null = null
+  // Set once an item failed: its box stays open and the ECAM cursor needs moving by hand
+  private itemFailed = false
 
   // ── Public API ────────────────────────────────────────────────────────────
 
@@ -220,8 +224,10 @@ class ChecklistRunner {
 
     store.setChecklist(checklist)
 
-    this.abortController = new AbortController()
-    const { signal } = this.abortController
+    const controller = new AbortController()
+    this.abortController = controller
+    const { signal } = controller
+    this.itemFailed = false
 
     try {
       await pressEcamButton("INI_ECAM_CHECKLIST_LEFT", "ECAM checklist")
@@ -237,24 +243,45 @@ class ChecklistRunner {
         }
       }
 
+      signal.throwIfAborted()
       await pressEcamButton("INI_ECAM_TICK", "ECAM tick")
       await delay(300)
 
       await this.runItems(checklist.items, signal)
       await playSoundAndWait(checklist.completion)
       await delay(300)
+      signal.throwIfAborted()
+      if (this.itemFailed) await this.moveToChecklistComplete(signal)
       await pressEcamButton("INI_ECAM_TICK", "ECAM tick")
       store.setExecutionState("completed")
       this.onChecklistCompleted(checklist.id)
     } catch (err) {
       if (signal.aborted) {
-        store.setExecutionState("aborted")
+        // Replaced by another checklist: the status is already about that one
+        if (!this.abortController) store.setExecutionState("aborted")
       } else {
         store.setError(String(err))
       }
     } finally {
-      this.abortController = null
+      // A replaced checklist ends after the new one started, which must stay cancellable
+      if (this.abortController === controller) this.abortController = null
     }
+  }
+
+  private async moveCursorDown(): Promise<void> {
+    await pressEcamButton("INI_ECAM_WHEEL_L_MINUS_COMMAND", "ECAM down")
+    await delay(200)
+  }
+
+  // C/L COMPLETE is always the row above RESET, which is the last one
+  private async moveToChecklistComplete(signal: AbortSignal): Promise<void> {
+    for (let i = 0; i < ECAM_ROWS_TO_BOTTOM; i++) {
+      signal.throwIfAborted()
+      await this.moveCursorDown()
+    }
+    await pressEcamButton("INI_ECAM_WHEEL_L_PLUS_COMMAND", "ECAM up")
+    await delay(200)
+    signal.throwIfAborted()
   }
 
   // ── Normal-mode item iteration ────────────────────────────────────────────
@@ -274,6 +301,9 @@ class ChecklistRunner {
 
     if (!item.challenge) {
       const result = await this.runAutoCheckItem(item, signal)
+      // The cursor skips sensed items after a tick, but not after a failed item
+      if (result === "failed") this.itemFailed = true
+      if (this.itemFailed) await this.moveCursorDown()
       setStepStatus(index, result === "passed" ? "complete" : "failed")
       return
     }
@@ -282,6 +312,8 @@ class ChecklistRunner {
     if (result === "aborted") return // status left as "active"; execution is stopping anyway
 
     if (result === "failed") {
+      this.itemFailed = true
+      await this.moveCursorDown()
       setStepStatus(index, "failed")
       return
     }
@@ -290,6 +322,7 @@ class ChecklistRunner {
       await playSoundAndWait(item.copilot_response)
     }
 
+    signal.throwIfAborted()
     await pressEcamButton("INI_ECAM_TICK", "ECAM tick")
 
     setStepStatus(index, "complete")
