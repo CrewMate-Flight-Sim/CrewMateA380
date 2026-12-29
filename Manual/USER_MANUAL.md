@@ -117,7 +117,7 @@ This tutorial assumes you are parked at the gate with engines off. You are the C
 - 5 min: PM closes the table, and a reminder to start the APU is shown.
 - 1 min: CrewMate closes the cockpit door. PF and PM perform before start flow, after that PF calls for the BEFORE START checklist.
 
-The before start flow takes TCAS out of standby and sets the transponder mode, then **leaves the SURV page open on the MCDU on purpose**. The ALT RPTG, ADS-B RPTG and ADS-B TRAFFIC pushbuttons on that page cannot be operated from outside the aircraft, so the FO cannot press them — set them yourself while the page is up.
+The before start flow takes TCAS out of standby and sets the transponder mode, then **leaves the SURV page open on the MCDU on purpose**. The FO selects DEFAULT SETTINGS on that page, which switches on ALT RPTG, ADS-B RPTG and ADS-B TRAFFIC. CrewMate cannot read those buttons, so check them while the page is up. If the FO could not press DEFAULT SETTINGS, the main window lists it as a step that did not take effect.
 
 > **The FO is outside between T-55 and T-40.** While away on the walkaround the FO does not answer any command, and an **FO outside** indicator is shown. Ground engineer calls and the preflight timer still work, because the ground engineer is a different person on the interphone.
 
