@@ -22,6 +22,7 @@ import { useTelemetryStore } from "@/store/telemetryStore"
 
 import "./App.css"
 import { useFmsTakeoff } from "./hooks/useFmsTakeoff"
+import { FoMfd } from "./services/foMfd"
 
 function App() {
   useSimConnection()
@@ -63,6 +64,10 @@ function App() {
       .show()
       .catch(() => {})
   }, [])
+
+  useEffect(() => {
+    if (connected) FoMfd.prepare()
+  }, [connected])
 
   // Context-Aware Mute Engine: re-runs on voice toggles too, so voice turned on while disconnected stays muted
   useEffect(() => {

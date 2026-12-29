@@ -11,6 +11,8 @@ import type { Telemetry } from "@/store/telemetryStore"
 import { useVoiceHintProgressStore } from "@/store/voiceHintProgressStore"
 import type { Flow, FlowStep, FlowConditionValue } from "@/types/flow"
 
+import { selectSurvDefaults, selectXpdrStandby } from "./survPage"
+
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -312,6 +314,13 @@ class FlowRunner {
       return
     }
 
+    if (step.surv) {
+      const selected = await (step.surv === "defaults" ? selectSurvDefaults() : selectXpdrStandby())
+      signal.throwIfAborted()
+      setStepStatus(index, selected ? "done" : "failed")
+      return
+    }
+
     const expectedValue = toNumber(step.expect)
     // An unresolved target, like takeoff flaps left empty in the Takeoff Plan, gives the FO nothing to set
     if (Number.isNaN(expectedValue)) {
@@ -499,6 +508,7 @@ export async function recheckFailedSteps(): Promise<void> {
   if (!currentFlow) return
 
   for (const [i, step] of currentFlow.steps.entries()) {
+    if (step.surv) continue
     if (stepStatuses[i] !== "failed" || !simvarMatchesExpected(await readSimvar(step.read), step.expect)) continue
     const now = useFlowStore.getState()
     // A flow started during the read has its own steps

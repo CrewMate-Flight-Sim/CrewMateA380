@@ -28,10 +28,18 @@
       "skip_verify": true
     },
     {
-      "label": "TCAS",
-      "read": "(L:INI_TCAS_STBY_STATE)",
-      "on": "1 (>L:INI_TCAS_STBY_STATE)",
-      "expect": 1
+      "label": "SURV Default Settings",
+      "read": "(L:INI_FMC_PAGE2)",
+      "on": "",
+      "expect": 91,
+      "surv": "defaults"
+    },
+    {
+      "label": "FPLN MCDU",
+      "read": "(L:INI_MCDU2_FPLAN)",
+      "on": "1 (>L:INI_MCDU2_FPLAN)",
+      "expect": 1,
+      "skip_verify": true
     },
     {
       "label": "Remove Chocks",
