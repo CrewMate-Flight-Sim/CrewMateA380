@@ -5,9 +5,6 @@ import { useFlowStore } from "@/store/flowStore"
 
 const RESULT_MS = 8000
 
-// Some checklists already have the word in their name
-const checklistTitle = (name: string) => (name.endsWith("Checklist") ? name : `${name} checklist`)
-
 // Names the flow or checklist that just ended, for a few seconds
 export function useRunResult(): string | null {
   const [result, setResult] = useState<string | null>(null)
@@ -28,8 +25,8 @@ export function useRunResult(): string | null {
     const unsubscribeChecklist = useChecklistStore.subscribe((state, prev) => {
       const wasActive = prev.executionState === "running" || prev.executionState === "paused"
       if (!wasActive || !state.currentChecklist) return
-      if (state.executionState === "completed") show(`${checklistTitle(state.currentChecklist.name)} complete`)
-      if (state.executionState === "aborted") show(`${checklistTitle(state.currentChecklist.name)} stopped`)
+      if (state.executionState === "completed") show(`${state.currentChecklist.name} checklist complete`)
+      if (state.executionState === "aborted") show(`${state.currentChecklist.name} checklist stopped`)
     })
     return () => {
       clearTimeout(timer)

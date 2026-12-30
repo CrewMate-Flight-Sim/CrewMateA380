@@ -13,6 +13,7 @@ import { Message, Phrases, Title } from "@/components/status/StatusParts"
 import { Button } from "@/components/ui/button"
 import { useRelayPrompt } from "@/hooks/useRelayPrompt"
 import { useRunResult } from "@/hooks/useRunResult"
+import { getChecklistSet } from "@/services/checklists/checklistLoader"
 import { recheckFailedSteps } from "@/services/flows/flowRunner"
 import type { VoiceHintPhase } from "@/services/voiceHints/voiceHintResolver"
 import { useChecklistStore } from "@/store/checklistStore"
@@ -46,6 +47,7 @@ export function StatusPanel({ connected, voiceEnabled, holdMuted, speechEngineEr
   const result = useRunResult()
   const relay = useRelayPrompt()
   const parked = useTelemetryStore(isParked)
+  const checklistSet = useTelemetryStore((s) => getChecklistSet(s.telemetry?.iniChecklistVersion))
 
   const { currentFlow } = flow
   const { currentChecklist } = checklist
@@ -127,7 +129,11 @@ export function StatusPanel({ connected, voiceEnabled, holdMuted, speechEngineEr
   }
 
   const isRunning = flowStep !== undefined || checklistItem !== undefined || controlsCheckStep !== null
-  const notice = [foAway && "FO outside", timelineEvent ?? (countdownRunning && "Preflight countdown")]
+  const notice = [
+    checklistSet && `${checklistSet.name} checklists`,
+    foAway && "FO outside",
+    timelineEvent ?? (countdownRunning && "Preflight countdown")
+  ]
     .filter(Boolean)
     .join(" · ")
 

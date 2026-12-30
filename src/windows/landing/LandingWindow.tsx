@@ -2,12 +2,9 @@ import { emit } from "@tauri-apps/api/event"
 import { getCurrentWindow } from "@tauri-apps/api/window"
 import { useEffect, useRef, useState } from "react"
 
-import { InfoHint } from "@/components/InfoHint"
 import { PlanField } from "@/components/PlanField"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { NativeSelect } from "@/components/ui/native-select"
 import { useCloseOnEscape } from "@/hooks/useCloseOnEscape"
 import { usePerformanceStore } from "@/store/performanceStore"
@@ -47,6 +44,10 @@ export function LandingWindow() {
     handleChange(e.target.name, e.target.value)
   }
 
+  const handleSwitchChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    handleChange(e.target.name, e.target.value === "on")
+  }
+
   // Rounds too, so a typed 3550 steps to 3500 or 3600
   const handleMissedWheel = (deltaY: number) => {
     const step = deltaY > 0 ? -MISSED_ALT_STEP : MISSED_ALT_STEP
@@ -60,15 +61,19 @@ export function LandingWindow() {
 
   return (
     <main className="flex h-screen flex-col gap-2.5 bg-background p-3.5 text-foreground">
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-2.5">
         <PlanField id="flaps" label="Flaps">
           <NativeSelect id="flaps" name="flaps" value={landing.flaps} onChange={handleSelectChange}>
             <option value="3">3</option>
-            <option value="Full">Full</option>
+            <option value="Full">FULL</option>
           </NativeSelect>
         </PlanField>
 
-        <PlanField id="missedAltitude" label="Missed approach (ft)">
+        <PlanField
+          id="missedAltitude"
+          label="Missed alt"
+          hint='Missed approach altitude in feet. The FO sets it when you say "set go around altitude".'
+        >
           <Input
             ref={missedRef}
             type="number"
@@ -95,42 +100,39 @@ export function LandingWindow() {
           </NativeSelect>
         </PlanField>
 
-        <PlanField id="apuStart" label="APU" hint="With Auto, the FO starts the APU in the After Landing flow.">
-          <NativeSelect id="apuStart" name="apuStart" value={landing.apuStart} onChange={handleSelectChange}>
-            <option value="auto">Auto</option>
-            <option value="manual">Manual</option>
+        <PlanField
+          id="ls"
+          label="LS"
+          hint="With ON, the FO selects the LS button. Use OFF for an RNP AR approach, for example."
+        >
+          <NativeSelect id="ls" name="ls" value={landing.ls ? "on" : "off"} onChange={handleSwitchChange}>
+            <option value="off">OFF</option>
+            <option value="on">ON</option>
           </NativeSelect>
         </PlanField>
-      </div>
 
-      <div className="flex h-6 items-center">
-        <Checkbox
-          id="selLs"
-          checked={Boolean(landing.ls)}
-          onCheckedChange={(checked) => handleChange("ls", checked === true)}
-        />
-        <Label htmlFor="selLs" className="cursor-pointer py-1 pl-2 pr-1 font-normal">
-          Select LS
-        </Label>
-        <InfoHint
-          label="Select LS"
-          text="Whether the FO selects the LS button. Deselect it for an RNP AR approach, for example."
-        />
-      </div>
+        <PlanField id="apuStart" label="APU" hint="With AUTO, the FO starts the APU in the After Landing flow.">
+          <NativeSelect id="apuStart" name="apuStart" value={landing.apuStart} onChange={handleSelectChange}>
+            <option value="auto">AUTO</option>
+            <option value="manual">MANUAL</option>
+          </NativeSelect>
+        </PlanField>
 
-      <div className="flex h-6 items-center">
-        <Checkbox
+        <PlanField
           id="securing"
-          checked={Boolean(landing.securing)}
-          onCheckedChange={(checked) => handleChange("securing", checked === true)}
-        />
-        <Label htmlFor="securing" className="cursor-pointer py-1 pl-2 pr-1 font-normal">
-          Securing
-        </Label>
-        <InfoHint
           label="Securing"
-          text="If not selected, FO will reset the checklist after he completes the parking checklist"
-        />
+          hint="With OFF, the FO resets the checklists after the Parking checklist. Use ON if you will secure the aircraft."
+        >
+          <NativeSelect
+            id="securing"
+            name="securing"
+            value={landing.securing ? "on" : "off"}
+            onChange={handleSwitchChange}
+          >
+            <option value="off">OFF</option>
+            <option value="on">ON</option>
+          </NativeSelect>
+        </PlanField>
       </div>
 
       <p id="missed-warning" aria-live="polite" className="h-4 text-[13px] leading-4 text-danger">

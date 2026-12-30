@@ -159,19 +159,15 @@ export function TakeoffWindow() {
         </PlanField>
 
         <PlanField id="teto" label="TETO" hint="Twin Engine Taxi Out (1/4 or 2/3)">
-          <label
-            htmlFor="teto"
-            className="flex h-9 cursor-pointer items-center gap-2 rounded-md border border-input bg-transparent px-3 text-sm font-medium shadow-xs transition-colors hover:bg-accent/40"
+          <NativeSelect
+            id="teto"
+            name="teto"
+            value={takeoff.teto ? "on" : "off"}
+            onChange={(e) => handleChange("teto", e.target.value === "on")}
           >
-            <input
-              type="checkbox"
-              id="teto"
-              name="teto"
-              checked={Boolean(takeoff.teto)}
-              onChange={(e) => handleChange("teto", e.target.checked)}
-              className="h-4 w-4 accent-primary"
-            />
-          </label>
+            <option value="off">OFF</option>
+            <option value="on">ON</option>
+          </NativeSelect>
         </PlanField>
       </div>
 

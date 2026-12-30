@@ -446,7 +446,7 @@ The answers that carry numbers — speeds, altimeter settings, minimums, the run
 
 ### Checklist Sets
 
-The aircraft has four checklist sets, chosen with **Checklist Version** in the EFB: L61b, Airbus Block 7, Emirates and British Airways. CrewMate follows the one the aircraft uses, and the **Checklist** menu shows its name. The FO ticks the items on the ECAM as you answer. If you ask for a checklist the set does not have, the FO says "are you sure?" and the main window says why.
+The aircraft has four checklist sets, chosen with **Checklist Version** in the EFB: L61b, Airbus Block 7, Emirates and British Airways. CrewMate follows the one the aircraft uses, and the top of the status box shows its name. The FO ticks the items on the ECAM as you answer. If you ask for a checklist the set does not have, the FO says "are you sure?" and the main window says why.
 
 **The line.** On L61b and British Airways, the BEFORE START and BEFORE TAKEOFF checklists have two parts. The FO reads down to the line and stops. Other commands work while the checklist waits, so you can run the before start or before takeoff flow. Say **"below the line"**, or click **Continue**, for the rest.
 

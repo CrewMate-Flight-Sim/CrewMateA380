@@ -28,13 +28,11 @@ export function ChecklistPanel({ disabled }: { disabled: boolean }) {
       onRun={() => executeChecklist(selectedId)}
       onStop={abortChecklist}
     >
-      <optgroup label={set.name}>
-        {set.checklists.map((cl) => (
-          <option key={cl.id} value={cl.id}>
-            {cl.name}
-          </option>
-        ))}
-      </optgroup>
+      {set.checklists.map((cl) => (
+        <option key={cl.id} value={cl.id}>
+          {cl.name}
+        </option>
+      ))}
     </RunRow>
   )
 }
