@@ -1,6 +1,7 @@
 import { Problem } from "@/components/status/StatusParts"
 import { executeChecklist } from "@/services/checklists/checklistRunner"
 import { executeFlow } from "@/services/flows/flowRunner"
+import { useChecklistStore } from "@/store/checklistStore"
 import { useFlowStore } from "@/store/flowStore"
 import type { Checklist } from "@/types/checklist"
 import type { Flow } from "@/types/flow"
@@ -26,6 +27,17 @@ export function FailedFlow({ flow, failedLabels, onDismiss }: FailedFlowProps) {
       action="Run again"
       onAction={() => executeFlow(flow.id)}
       onDismiss={onDismiss}
+    />
+  )
+}
+
+// The aircraft's checklist set doesn't have the one that was asked for
+export function ChecklistError({ error }: { error: string }) {
+  return (
+    <Problem
+      title="Checklist not started"
+      lines={[error]}
+      onDismiss={() => useChecklistStore.setState({ error: null, executionState: "idle" })}
     />
   )
 }

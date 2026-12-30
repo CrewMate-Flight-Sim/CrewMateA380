@@ -1,6 +1,7 @@
 import { readSimvar, simvarSet } from "@/api/simvarApi"
 import { delay } from "@/lib/utils"
 import { playSound, playSoundAndWait } from "@/services/audio/playSounds"
+import { forgetFinishedChecklists } from "@/services/ecamSync"
 import { moveFlapsLever } from "@/services/flapsLever"
 import { getFlowById, resolveFlow } from "@/services/flows/flowLoader"
 import { selectSurvDefaults, selectXpdrStandby } from "@/services/foMfd/survPage"
@@ -396,6 +397,7 @@ class FlowRunner {
 
   private onFlowCompleted(flow: Flow): void {
     postLandingCooldown.flowCompleted(flow.id)
+    if (flow.id === "reset_cl") forgetFinishedChecklists()
     const voiceHints = useVoiceHintProgressStore.getState()
     voiceHints.recordFlowCompleted(flow.id)
   }

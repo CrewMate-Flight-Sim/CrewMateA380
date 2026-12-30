@@ -10,6 +10,7 @@ interface ChecklistStore {
   error: string | null
 
   setChecklist: (checklist: Checklist) => void
+  resumeChecklist: (checklist: Checklist, stepStatuses: ChecklistStepStatus[]) => void
   setStepIndex: (index: number) => void
   setStepStatus: (index: number, status: ChecklistStepStatus) => void
   setExecutionState: (state: ChecklistExecutionState) => void
@@ -32,6 +33,9 @@ export const useChecklistStore = create<ChecklistStore>()((set) => ({
       executionState: "running",
       error: null
     }),
+
+  resumeChecklist: (checklist, stepStatuses) =>
+    set({ currentChecklist: checklist, stepStatuses, executionState: "running", error: null }),
 
   setStepIndex: (index) => set({ currentStepIndex: index }),
 

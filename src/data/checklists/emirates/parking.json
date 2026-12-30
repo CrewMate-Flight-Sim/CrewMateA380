@@ -1,0 +1,23 @@
+{
+  "id": "parking",
+  "name": "Parking Checklist",
+  "items": [
+    {
+      "challenge": "parking_brake_or_chocks.ogg",
+      "response": ["chocks in place", "parking brake set", "set and checked"],
+      "label": "Parking Brake or Chocks"
+    },
+    {
+      "label": "Engines Off"
+    },
+    {
+      "challenge": "beacon.ogg",
+      "response": ["off", "set and checked"],
+      "label": "Beacon"
+    },
+    {
+      "label": "Fuel Pumps Off"
+    }
+  ],
+  "completion": "parking_checklist_completed.ogg"
+}

@@ -10,6 +10,11 @@ export interface ChecklistItem {
   takeoff_confirmation?: true
   rwy_confirmation?: true
   validations?: ValidationRule[]
+
+  // First item below the line: the FO stops here until the PF says "below the line"
+  below_line?: true
+  // ECAM STS is ticked by the aircraft when there is no status message
+  may_be_sensed?: true
 }
 
 export interface Condition {
@@ -46,4 +51,4 @@ export interface Checklist {
 }
 
 export type ChecklistStepStatus = "pending" | "active" | "complete" | "failed"
-export type ChecklistExecutionState = "idle" | "running" | "completed" | "error" | "aborted"
+export type ChecklistExecutionState = "idle" | "running" | "paused" | "completed" | "error" | "aborted"

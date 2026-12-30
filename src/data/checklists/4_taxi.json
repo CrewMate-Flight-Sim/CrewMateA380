@@ -72,6 +72,18 @@
         }
       ],
       "incorrect": "check_signs.ogg"
+    },
+    {
+      "label": "Ground Spoilers Armed"
+    },
+    {
+      "label": "Flaps Takeoff"
+    },
+    {
+      "label": "Auto Brake RTO"
+    },
+    {
+      "label": "Takeoff Config"
     }
   ],
   "completion": "taxi_checklist_completed.ogg"

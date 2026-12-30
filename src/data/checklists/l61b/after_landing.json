@@ -1,0 +1,31 @@
+{
+  "id": "after_landing",
+  "name": "After Landing",
+  "items": [
+    {
+      "label": "Ground Spoilers Disarmed"
+    },
+    {
+      "label": "Flaps Zero",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_flaps.ogg"
+    },
+    {
+      "label": "APU Started"
+    }
+  ],
+  "completion": "after_landing_checklist_completed.ogg"
+}

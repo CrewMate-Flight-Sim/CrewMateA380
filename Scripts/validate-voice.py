@@ -1,18 +1,26 @@
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 # Checks that the grammar's discrete command ids and the TS handlers agree.
+# Also checks that every checklist has its sounds, spoken answers and voice command.
 # Only literal ids are compared; training phrases are composed from SRGS rules and can't be matched as text.
 
 ROOT = Path(__file__).resolve().parent.parent
 GRAMMAR = ROOT / 'voice' / 'grammar.xml'
 DISPATCH_TS = ROOT / 'src' / 'voice' / 'commandDispatch.ts'
+CHECKLISTS = ROOT / 'src' / 'data' / 'checklists'
+LOADER_TS = ROOT / 'src' / 'services' / 'checklists' / 'checklistLoader.ts'
+SOUNDS = ROOT / 'src-tauri' / 'sounds'
+FO_PACKS = ('Aria', 'Christopher', 'Guy', 'Jenny')
 
 NS = {'g': 'http://www.w3.org/2001/06/grammar'}
 SNAKE_CASE = re.compile(r'^[a-z][a-z0-9_]*$')
 PID_TAG = re.compile(r'out\.pid="([^"]*)"')
+# Answers with numbers come from their own grammar rules
+VALUE_RESPONSES = {'*', 'feet', 'tons', 'kilograms', 'pounds', 'kilograms balanced', 'pounds balanced'}
 
 errors = []
 warnings = []
@@ -51,6 +59,35 @@ def ts_map_keys(source):
     return set(re.findall(r'^  (\w+):', body, re.M))
 
 
+def check_checklist(path, phrases, called_ids, loader):
+    checklist = json.loads(path.read_text(encoding='utf-8'))
+    name = path.relative_to(CHECKLISTS).as_posix()
+
+    if f'checklists/{name}"' not in loader:
+        errors.append(f'{name} is not in any set in checklistLoader.ts')
+    if checklist['id'] not in called_ids:
+        errors.append(f'{name}: no voice command starts "{checklist["id"]}"')
+
+    sounds = {checklist['completion']}
+    if any(item.get('below_line') for item in checklist['items']):
+        sounds.add('down_to_the_line.ogg')
+    for item in checklist['items']:
+        rules = item.get('validations', [])
+        for part in [item, *rules]:
+            sounds.update(part[key] for key in ('challenge', 'incorrect', 'copilot_response') if key in part)
+        for response in item.get('response', []):
+            if response not in VALUE_RESPONSES and response.lower() not in phrases:
+                errors.append(f'{name}: answer "{response}" is not in the grammar')
+        for rule in rules:
+            for response in set(rule['when'].get('responses', [])) - set(item.get('response', [])):
+                errors.append(f'{name}: "{item["label"]}" checks "{response}", which is not one of its answers')
+
+    for pack in FO_PACKS:
+        for sound in sorted(sounds):
+            if not (SOUNDS / pack / sound).exists():
+                errors.append(f'{name}: {pack} has no {sound}')
+
+
 tree = ET.parse(GRAMMAR)
 ts_source = DISPATCH_TS.read_text(encoding='utf-8')
 
@@ -75,6 +112,20 @@ for name in ('FO_AWAY_ALLOWED_COMMANDS', 'CHECKLIST_ABORT_COMMANDS'):
 for key in sorted(handlers - commands.keys()):
     warnings.append(f'DISCRETE_COMMAND_MAP handler "{key}" is never produced by the grammar')
 
+# Some answers are also commands, such as "takeoff"
+answer_rules = tree.iterfind('.//g:rule', NS)
+response_phrases = {
+    (item.text or '').strip().lower()
+    for rule in answer_rules
+    if rule.get('id') in ('CHECKLIST_RESPONSES', 'DISCRETE_COMMANDS')
+    for item in rule.iterfind('.//g:item', NS)
+}
+called_ids = set(re.findall(r'executeChecklist\("(\w+)"\)', ts_source))
+loader_source = LOADER_TS.read_text(encoding='utf-8')
+checklist_files = sorted(CHECKLISTS.rglob('*.json'))
+for path in checklist_files:
+    check_checklist(path, response_phrases, called_ids, loader_source)
+
 for line in warnings:
     print(f'[validate-voice] WARN {line}')
 for line in errors:
@@ -82,6 +133,6 @@ for line in errors:
 
 print(
     f'[validate-voice] {len(commands)} command ids, {len(responses)} response ids, '
-    f'{len(handlers)} handlers: {len(errors)} errors, {len(warnings)} warnings'
+    f'{len(handlers)} handlers, {len(checklist_files)} checklists: {len(errors)} errors, {len(warnings)} warnings'
 )
 sys.exit(1 if errors else 0)

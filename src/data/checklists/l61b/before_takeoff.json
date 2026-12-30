@@ -1,0 +1,244 @@
+{
+  "id": "before_takeoff",
+  "name": "Before Takeoff",
+  "items": [
+    {
+      "challenge": "flight_instruments.ogg",
+      "response": ["checked", "set and checked"],
+      "label": "Flight Instruments",
+      "copilot_response": "checked.ogg"
+    },
+    {
+      "challenge": "briefing.ogg",
+      "response": ["confirmed", "set and checked"],
+      "label": "Briefing"
+    },
+    {
+      "challenge": "takeoff_speeds_and_thrust.ogg",
+      "response": ["*", "set and checked"],
+      "label": "Takeoff Speeds and Thrust",
+      "takeoff_confirmation": true
+    },
+    {
+      "challenge": "squawk.ogg",
+      "response": ["set", "set and checked"],
+      "label": "Squawk"
+    },
+    {
+      "label": "Signs on or auto",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SEATBELTS_SWITCH)",
+                    "expected": 0
+                  }
+                ],
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SEATBELTS_SWITCH)",
+                    "expected": 1
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SIGNS_NO_MOBILE)",
+                    "expected": 0
+                  }
+                ],
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SIGNS_NO_MOBILE)",
+                    "expected": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_signs.ogg"
+    },
+    {
+      "label": "Cabin Ready"
+    },
+    {
+      "label": "Ground Spoilers Armed"
+    },
+    {
+      "label": "Flaps Takeoff"
+    },
+    {
+      "label": "Auto Brake RTO"
+    },
+    {
+      "label": "Takeoff Config"
+    },
+    {
+      "below_line": true,
+      "challenge": "takeoff_runway.ogg",
+      "response": ["confirmed", "set and checked"],
+      "label": "Take off Runway",
+      "rwy_confirmation": true
+    },
+    {
+      "challenge": "cabin_crew.ogg",
+      "response": ["advised", "set and checked"],
+      "label": "Cabin Crew"
+    },
+    {
+      "label": "Packs Settings",
+      "challenge": "packs_one_and_two.ogg",
+      "response": ["on", "on supplied by apu", "off", "set and checked"],
+      "incorrect": "are_you_sure.ogg",
+      "validations": [
+        {
+          "when": {
+            "responses": ["on"]
+          },
+          "checks": [
+            {
+              "type": "store",
+              "store": "takeoff.packs",
+              "equals": "on"
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_AIR_PACK1_BUTTON)",
+              "expected": 1
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_AIR_PACK2_BUTTON)",
+              "expected": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["on supplied by apu"]
+          },
+          "checks": [
+            {
+              "type": "store",
+              "store": "takeoff.packs",
+              "equals": "apu"
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_AIR_PACK1_BUTTON)",
+              "expected": 1
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_AIR_PACK2_BUTTON)",
+              "expected": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["off"]
+          },
+          "checks": [
+            {
+              "type": "store",
+              "store": "takeoff.packs",
+              "equals": "off"
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_AIR_PACK1_BUTTON)",
+              "expected": 0
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_AIR_PACK2_BUTTON)",
+              "expected": 0
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["set and checked"]
+          },
+          "checks": [
+            {
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "store",
+                    "store": "takeoff.packs",
+                    "equals": "on"
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_AIR_PACK1_BUTTON)",
+                    "expected": 1
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_AIR_PACK2_BUTTON)",
+                    "expected": 1
+                  }
+                ],
+                [
+                  {
+                    "type": "store",
+                    "store": "takeoff.packs",
+                    "equals": "apu"
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_AIR_PACK1_BUTTON)",
+                    "expected": 1
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_AIR_PACK2_BUTTON)",
+                    "expected": 1
+                  }
+                ],
+                [
+                  {
+                    "type": "store",
+                    "store": "takeoff.packs",
+                    "equals": "off"
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_AIR_PACK1_BUTTON)",
+                    "expected": 0
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_AIR_PACK2_BUTTON)",
+                    "expected": 0
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "completion": "before_takeoff_checklist_completed.ogg"
+}

@@ -3,6 +3,12 @@
   "name": "Secure Aircraft Checklist",
   "items": [
     {
+      "label": "Oxygen Off"
+    },
+    {
+      "label": "Emergency Exit Light Off"
+    },
+    {
       "challenge": "efbs.ogg",
       "response": ["off", "set and checked"],
       "label": "EFBs"

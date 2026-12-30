@@ -26,7 +26,8 @@ export function useRunResult(): string | null {
       if (state.executionState === "aborted") show(`${state.currentFlow.name} flow stopped`)
     })
     const unsubscribeChecklist = useChecklistStore.subscribe((state, prev) => {
-      if (prev.executionState !== "running" || !state.currentChecklist) return
+      const wasActive = prev.executionState === "running" || prev.executionState === "paused"
+      if (!wasActive || !state.currentChecklist) return
       if (state.executionState === "completed") show(`${checklistTitle(state.currentChecklist.name)} complete`)
       if (state.executionState === "aborted") show(`${checklistTitle(state.currentChecklist.name)} stopped`)
     })

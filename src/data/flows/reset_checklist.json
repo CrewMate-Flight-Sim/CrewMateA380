@@ -80,6 +80,13 @@
     },
     {
       "label": "Reset checklist",
+      "read": "(L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "on": "1 (>L:INI_ECAM_WHEEL_L_PLUS_COMMAND)",
+      "skip_verify": true,
+      "expect": 1
+    },
+    {
+      "label": "Reset checklist",
       "read": "(L:INI_ECAM_TICK)",
       "on": "1 (>L:INI_ECAM_TICK)",
       "skip_verify": true,

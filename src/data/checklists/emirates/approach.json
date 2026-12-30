@@ -1,0 +1,105 @@
+{
+  "id": "approach",
+  "name": "Approach",
+  "items": [
+    {
+      "challenge": "baro_ref.ogg",
+      "response": ["set", "set and checked"],
+      "baro_confirmation": true,
+      "label": "Barometric Reference"
+    },
+    {
+      "label": "Seat Belts On"
+    },
+    {
+      "challenge": "minimum.ogg",
+      "response": ["feet", "set and checked"],
+      "label": "Minimums Reference"
+    },
+    {
+      "challenge": "auto_brake.ogg",
+      "response": [
+        "BTV",
+        "low",
+        "brake low",
+        "level two",
+        "brake two",
+        "level three",
+        "brake three",
+        "high",
+        "brake high",
+        "set and checked"
+      ],
+      "incorrect": "are_you_sure.ogg",
+      "label": "Auto Brake",
+      "validations": [
+        {
+          "when": {
+            "responses": ["BTV"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 1
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["low", "brake low"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 5
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["level two", "brake two"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 6
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["level three", "brake three"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 7
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["high", "brake high"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 8
+            }
+          ]
+        },
+        {
+          "when": {
+            "responses": ["set and checked"]
+          }
+        }
+      ]
+    }
+  ],
+  "completion": "approach_checklist_completed.ogg"
+}

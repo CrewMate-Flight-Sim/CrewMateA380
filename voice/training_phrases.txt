@@ -121,10 +121,15 @@ after start checklist
 taxi checklist
 lineup checklist
 before takeoff procedure
+before takeoff checklist
+after takeoff checklist
+climb checklist
 approach checklist
 landing checklist
+after landing checklist
 parking checklist
 securing the aircraft checklist
+below the line
 cancel checklist
 
 # ── Prepare / engines / APU ───────────────────────────────────────────────────
@@ -190,6 +195,17 @@ released
 received
 started
 running
+closed
+closed and armed
+disarmed
+completed
+standard
+active
+seen
+considered
+airplane mode
+received and acknowledged
+config zero
 advised
 signaled
 stop

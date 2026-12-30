@@ -1,0 +1,41 @@
+{
+  "id": "secure_aircraft",
+  "name": "Secure Aircraft Checklist",
+  "items": [
+    {
+      "challenge": "adirs.ogg",
+      "response": ["off", "set and checked"],
+      "label": "ADIRS"
+    },
+    {
+      "challenge": "oxygen.ogg",
+      "response": ["off", "set and checked"],
+      "label": "Oxygen"
+    },
+    {
+      "label": "APU Bleed Off"
+    },
+    {
+      "label": "Emergency Exit Light Off"
+    },
+    {
+      "label": "Signs Off"
+    },
+    {
+      "challenge": "apu.ogg",
+      "response": ["off", "set and checked"],
+      "label": "APU"
+    },
+    {
+      "challenge": "laptops.ogg",
+      "response": ["off", "set and checked"],
+      "label": "Laptops"
+    },
+    {
+      "challenge": "batteries.ogg",
+      "response": ["off", "set and checked"],
+      "label": "Batteries"
+    }
+  ],
+  "completion": "securing_the_aircraft_checklist_completed.ogg"
+}

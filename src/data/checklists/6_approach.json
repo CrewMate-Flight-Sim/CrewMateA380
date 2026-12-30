@@ -3,6 +3,9 @@
   "name": "Approach",
   "items": [
     {
+      "label": "Seat Belts On"
+    },
+    {
       "challenge": "minimum.ogg",
       "response": ["feet", "set and checked"],
       "label": "Minimums Reference"

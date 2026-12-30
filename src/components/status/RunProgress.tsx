@@ -1,4 +1,6 @@
-import { Phrases, Progress } from "@/components/status/StatusParts"
+import { Message, Phrases, Progress } from "@/components/status/StatusParts"
+import { Button } from "@/components/ui/button"
+import { continueChecklist } from "@/services/checklists/checklistRunner"
 import { getDisplayResponses } from "@/services/voiceHints/checklistResponseHelper"
 import type { VoiceHintPhase } from "@/services/voiceHints/voiceHintResolver"
 import type { Checklist } from "@/types/checklist"
@@ -34,6 +36,23 @@ export function ChecklistProgress({ checklist, index, flowLine, hints }: Checkli
       ) : (
         <Phrases phase={hints} />
       )}
+    </>
+  )
+}
+
+// Other commands work here, so the usual hints show too
+export function ChecklistAtLine({ checklist, hints }: { checklist: Checklist; hints: VoiceHintPhase | null }) {
+  return (
+    <>
+      <Message title={`${checklist.name}: at the line`} text={'Say "below the line" when you are ready.'} />
+      <Phrases phase={hints} />
+      <Button
+        variant="secondary"
+        onClick={() => void continueChecklist()}
+        className="h-7 self-start px-2.5 text-[13px] shadow-none"
+      >
+        Continue
+      </Button>
     </>
   )
 }

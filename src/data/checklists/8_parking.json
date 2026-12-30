@@ -8,9 +8,15 @@
       "label": "Parking Brake or Chocks"
     },
     {
+      "label": "Engines Off"
+    },
+    {
       "challenge": "wing_lights.ogg",
       "response": ["off", "set and checked"],
       "label": "Wing Lights"
+    },
+    {
+      "label": "Fuel Pumps Off"
     }
   ],
   "completion": "parking_checklist_completed.ogg"

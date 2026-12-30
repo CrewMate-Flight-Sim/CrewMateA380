@@ -1,0 +1,47 @@
+{
+  "id": "parking",
+  "name": "Parking Checklist",
+  "items": [
+    {
+      "challenge": "parking_brake.ogg",
+      "incorrect": "are_you_sure.ogg",
+      "response": ["set", "set and checked"],
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:BRAKE PARKING INDICATOR, Bool)",
+              "expected": true
+            }
+          ]
+        }
+      ],
+      "label": "Parking Brake"
+    },
+    {
+      "challenge": "doors.ogg",
+      "response": ["disarmed", "set and checked"],
+      "label": "Doors"
+    },
+    {
+      "label": "APU Bleed On"
+    },
+    {
+      "label": "Engines Off"
+    },
+    {
+      "label": "Fuel Pumps Off"
+    },
+    {
+      "label": "Seat Belts Off"
+    },
+    {
+      "label": "Beacon Off"
+    }
+  ],
+  "completion": "parking_checklist_completed.ogg"
+}

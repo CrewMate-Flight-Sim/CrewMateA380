@@ -509,10 +509,15 @@
       <item>after start checklist<tag>out.pid="checklist_after_start";</tag></item>
       <item>taxi checklist<tag>out.pid="checklist_taxi";</tag></item>
       <item>lineup checklist<tag>out.pid="checklist_lineup";</tag></item>
+      <item>before takeoff checklist<tag>out.pid="checklist_before_takeoff";</tag></item>
+      <item>after takeoff checklist<tag>out.pid="checklist_after_takeoff";</tag></item>
+      <item>climb checklist<tag>out.pid="checklist_after_takeoff";</tag></item>
       <item>approach checklist<tag>out.pid="checklist_approach";</tag></item>
       <item>landing checklist<tag>out.pid="checklist_landing";</tag></item>
+      <item>after landing checklist<tag>out.pid="checklist_after_landing";</tag></item>
       <item>parking checklist<tag>out.pid="checklist_parking";</tag></item>
       <item>securing the aircraft checklist<tag>out.pid="checklist_secure_aircraft";</tag></item>
+      <item>below the line<tag>out.pid="checklist_below_line";</tag></item>
       <item>cancel checklist<tag>out.pid="checklist_cancel";</tag></item>
       <item>stop checklist<tag>out.pid="checklist_cancel";</tag></item>
       <item>abort checklist<tag>out.pid="checklist_cancel";</tag></item>
@@ -623,6 +628,18 @@
       <item>config two<tag>out.pid="config_2";</tag></item>
       <item>config three<tag>out.pid="config_3";</tag></item>
       <item>closed and armed<tag>out.pid="doors"</tag></item>
+      <item>closed<tag>out.pid="closed";</tag></item>
+      <item>disarmed<tag>out.pid="disarmed";</tag></item>
+      <item>completed<tag>out.pid="completed";</tag></item>
+      <item>normal<tag>out.pid="normal";</tag></item>
+      <item>standard<tag>out.pid="standard";</tag></item>
+      <item>active<tag>out.pid="active";</tag></item>
+      <item>seen<tag>out.pid="seen";</tag></item>
+      <item>considered<tag>out.pid="considered";</tag></item>
+      <item>airplane mode<tag>out.pid="airplane_mode";</tag></item>
+      <item>received<tag>out.pid="received";</tag></item>
+      <item>received and acknowledged<tag>out.pid="received";</tag></item>
+      <item>config zero<tag>out.pid="config_0";</tag></item>
     </one-of>
   </rule>
 

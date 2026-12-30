@@ -1,3 +1,4 @@
+import { DEFAULT_CHECKLIST_SET, getChecklistSet } from "@/services/checklists/checklistLoader"
 import type { Telemetry } from "@/store/telemetryStore"
 
 // Result for VoiceGuide UI — phrases must match CopilotSpeech grammar
@@ -56,6 +57,8 @@ type ResolveVoiceHintsArgs = {
   telemetry: Telemetry | null
   lastCompletedChecklistId: string | null
   lastCompletedFlowId: string | null
+  // Waiting at the line
+  pausedChecklistId: string | null
   voiceChecklistRunning: boolean
   preflightTimerRunning: boolean
   teto: boolean
@@ -66,6 +69,7 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     telemetry: t,
     lastCompletedChecklistId: lastCl,
     lastCompletedFlowId: lastFl,
+    pausedChecklistId: pausedCl,
     voiceChecklistRunning,
     preflightTimerRunning
   } = args
@@ -85,6 +89,14 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
   const landingGear = num(t, "landingGear") ?? 0
   const onStandard = num(t, "baroMode") === 3
   const autopilotOn = (num(t, "autopilotEngaged") ?? 0) > 0.5
+
+  // On L61b and BA, the items above the line replace the cockpit preparation and taxi checklists
+  const { checklists } = getChecklistSet(t.iniChecklistVersion) ?? DEFAULT_CHECKLIST_SET
+  const hasChecklist = (id: string) => checklists.some((c) => c.id === id)
+  const cockpitPrepDone = lastCl === "cockpit_preparation" || pausedCl === "before_start"
+  const taxiDone = lastCl === "taxi" || pausedCl === "before_takeoff"
+  const beforeStartCall = pausedCl === "before_start" ? "below the line" : "before start checklist"
+  const beforeTakeoffCall = pausedCl === "before_takeoff" ? "below the line" : "before takeoff checklist"
 
   // ── AIRBORNE ────────────────────────────────────────────────────────────────
   if (!ground) {
@@ -159,6 +171,7 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     const cruisePhrases: string[] = []
     if (alt > transitionAltitude && !onStandard) cruisePhrases.push("set standard")
     if (alt > 10000) cruisePhrases.push("seat belts auto")
+    if (hasChecklist("after_takeoff") && lastCl === "before_takeoff") cruisePhrases.push("after takeoff checklist")
     if (cruising) cruisePhrases.push("you have control", "i have control")
 
     return {
@@ -194,6 +207,7 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     if (running.length === 4) {
       phrases.push("shutdown engines 1 and 4", "shutdown engines 2 and 3")
     }
+    if (hasChecklist("after_landing") && lastCl !== "after_landing") phrases.push("after landing checklist")
     phrases.push("taxi light off")
 
     return {
@@ -218,7 +232,7 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
   }
 
   // Takeoff — line up checklist done
-  if (lastCl === "line_up" && slowGround) {
+  if ((lastCl === "line_up" || lastCl === "before_takeoff") && slowGround) {
     return {
       id: "call_takeoff",
       title: "Takeoff",
@@ -231,12 +245,12 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     return {
       id: "call_lineup_checklist",
       title: "Line up",
-      phrases: ["lineup checklist"]
+      phrases: [hasChecklist("line_up") ? "lineup checklist" : beforeTakeoffCall]
     }
   }
 
   // Before takeoff — taxi checklist done
-  if (lastCl === "taxi" && slowGround) {
+  if (taxiDone && slowGround) {
     return {
       id: "before_to_proc",
       title: "Before takeoff",
@@ -249,7 +263,7 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     return {
       id: "call_taxi_checklist",
       title: "Taxi",
-      phrases: ["taxi checklist"]
+      phrases: [hasChecklist("taxi") ? "taxi checklist" : beforeTakeoffCall]
     }
   }
 
@@ -321,12 +335,12 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     return {
       id: "call_before_start_checklist",
       title: "Ready for before start",
-      phrases: ["before start checklist", "cabin crew arm slides"]
+      phrases: [beforeStartCall, "cabin crew arm slides"]
     }
   }
 
   // Before start — cockpit preparation checklist done
-  if (lastCl === "cockpit_preparation") {
+  if (cockpitPrepDone) {
     return {
       id: "post_cockpit_prep",
       title: "Before start",
@@ -341,7 +355,10 @@ export function resolveVoiceHints(args: ResolveVoiceHintsArgs): VoiceHintPhase |
     return {
       id: "prep_timeline",
       title: "Prepare",
-      phrases: ["cockpit preparation checklist", "start the apu"]
+      phrases: [
+        hasChecklist("cockpit_preparation") ? "cockpit preparation checklist" : beforeStartCall,
+        "start the apu"
+      ]
     }
   }
 

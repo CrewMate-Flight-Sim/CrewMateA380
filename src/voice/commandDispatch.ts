@@ -2,7 +2,7 @@ import { simvarGet, simvarSet } from "@/api/simvarApi"
 import { delay } from "@/lib/utils"
 import { playSound, playSoundSequence } from "@/services/audio/playSounds"
 import { buildGoAroundAltSequence, buildPassingAltitudeSequence } from "@/services/audio/soundSequences"
-import { abortChecklist, executeChecklist } from "@/services/checklists/checklistRunner"
+import { abortChecklist, continueChecklist, executeChecklist } from "@/services/checklists/checklistRunner"
 import { executeFlow } from "@/services/flows/flowRunner"
 import { useGroundEngineerStore } from "@/store/groundEngineerStore"
 import { usePassingAltitudeStore } from "@/store/passingAltitudeStore"
@@ -258,10 +258,14 @@ export const DISCRETE_COMMAND_MAP: Record<string, CommandHandler> = {
   checklist_after_start: () => executeChecklist("after_start"),
   checklist_taxi: () => executeChecklist("taxi"),
   checklist_lineup: () => executeChecklist("line_up"),
+  checklist_before_takeoff: () => executeChecklist("before_takeoff"),
+  checklist_after_takeoff: () => executeChecklist("after_takeoff"),
   checklist_approach: () => executeChecklist("approach"),
   checklist_landing: () => executeChecklist("landing"),
+  checklist_after_landing: () => executeChecklist("after_landing"),
   checklist_parking: () => executeChecklist("parking"),
   checklist_secure_aircraft: () => executeChecklist("secure_aircraft"),
+  checklist_below_line: () => continueChecklist(),
   checklist_cancel: () => abortChecklist(),
 
   // ── RTO / Continue  ─────────────────────────────────────

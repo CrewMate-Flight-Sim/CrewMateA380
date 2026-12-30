@@ -1,0 +1,32 @@
+{
+  "id": "approach",
+  "name": "Approach",
+  "items": [
+    {
+      "challenge": "briefing.ogg",
+      "response": ["confirmed", "set and checked"],
+      "label": "Briefing"
+    },
+    {
+      "challenge": "ecam_status.ogg",
+      "response": ["normal", "checked", "set and checked"],
+      "label": "ECAM Status",
+      "may_be_sensed": true
+    },
+    {
+      "challenge": "baro_ref.ogg",
+      "response": ["set", "set and checked"],
+      "baro_confirmation": true,
+      "label": "Barometric Reference"
+    },
+    {
+      "challenge": "minimum.ogg",
+      "response": ["feet", "set and checked"],
+      "label": "Minimums Reference"
+    },
+    {
+      "label": "Seat Belts On"
+    }
+  ],
+  "completion": "approach_checklist_completed.ogg"
+}

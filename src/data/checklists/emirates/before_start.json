@@ -1,0 +1,51 @@
+{
+  "id": "before_start",
+  "name": "Before Start",
+  "items": [
+    {
+      "challenge": "parking_brake.ogg",
+      "incorrect": "are_you_sure.ogg",
+      "response": ["set", "set and checked"],
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:BRAKE PARKING INDICATOR, Bool)",
+              "expected": true
+            }
+          ]
+        }
+      ],
+      "label": "Parking Brake"
+    },
+    {
+      "challenge": "takeoff_speeds_and_thrust.ogg",
+      "response": ["*", "set and checked"],
+      "label": "Takeoff Speeds and Thrust",
+      "takeoff_confirmation": true
+    },
+    {
+      "label": "Beacon On",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_LIGHTS_BEACON)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_beacon.ogg"
+    }
+  ],
+  "completion": "before_start_checklist_completed.ogg"
+}

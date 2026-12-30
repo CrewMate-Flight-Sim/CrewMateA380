@@ -1,0 +1,67 @@
+{
+  "id": "after_takeoff",
+  "name": "After Takeoff",
+  "items": [
+    {
+      "label": "Gear Up",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:GEAR HANDLE POSITION,Position)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_landing_gear.ogg"
+    },
+    {
+      "label": "Flaps Zero",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_flaps.ogg"
+    },
+    {
+      "label": "Packs On"
+    },
+    {
+      "label": "APU Master Switch Off"
+    },
+    {
+      "challenge": "baro_ref.ogg",
+      "response": ["standard", "set", "set and checked"],
+      "label": "Barometric Reference",
+      "validations": [
+        {
+          "when": {
+            "responses": ["standard"]
+          },
+          "copilot_response": "standard_cross_checked.ogg"
+        },
+        {
+          "when": {
+            "responses": ["set", "set and checked"]
+          }
+        }
+      ]
+    }
+  ],
+  "completion": "after_takeoff_checklist_completed.ogg"
+}

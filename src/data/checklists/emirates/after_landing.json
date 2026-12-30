@@ -1,0 +1,80 @@
+{
+  "id": "after_landing",
+  "name": "After Landing",
+  "items": [
+    {
+      "label": "Ground Spoilers Disarmed"
+    },
+    {
+      "challenge": "flap_settings.ogg",
+      "response": ["config zero", "config one plus f", "config two", "config three", "set and checked"],
+      "label": "Flap Settings",
+      "incorrect": "are_you_sure.ogg",
+      "validations": [
+        {
+          "when": {
+            "responses": ["config zero"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": 0
+            }
+          ],
+          "copilot_response": "flaps_0.ogg"
+        },
+        {
+          "when": {
+            "responses": ["config one plus f"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": 1
+            }
+          ],
+          "copilot_response": "config_1_plus_f.ogg"
+        },
+        {
+          "when": {
+            "responses": ["config two"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": 2
+            }
+          ],
+          "copilot_response": "config_2.ogg"
+        },
+        {
+          "when": {
+            "responses": ["config three"]
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": 3
+            }
+          ],
+          "copilot_response": "config_3.ogg"
+        },
+        {
+          "when": {
+            "responses": ["set and checked"]
+          }
+        }
+      ]
+    },
+    {
+      "challenge": "reduced_engine_taxi.ogg",
+      "response": ["considered", "set and checked"],
+      "label": "Reduced Engine Taxi"
+    }
+  ],
+  "completion": "after_landing_checklist_completed.ogg"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "parking",
+  "name": "Parking Checklist",
+  "items": [
+    {
+      "challenge": "exterior_lights.ogg",
+      "response": ["set", "off", "set and checked"],
+      "label": "Exterior Lights"
+    },
+    {
+      "challenge": "parking_brake_or_chocks.ogg",
+      "response": ["chocks in place", "parking brake set", "set and checked"],
+      "label": "Parking Brake or Chocks"
+    },
+    {
+      "label": "APU Bleed On"
+    },
+    {
+      "label": "Engines Off"
+    },
+    {
+      "label": "Fuel Pumps Off"
+    },
+    {
+      "label": "Seat Belts Off"
+    }
+  ],
+  "completion": "parking_checklist_completed.ogg"
+}

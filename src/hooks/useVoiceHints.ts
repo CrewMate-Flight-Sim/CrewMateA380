@@ -70,6 +70,7 @@ export function useVoiceHints({ voiceEnabled, connected }: UseVoiceHintsOptions)
       telemetry,
       lastCompletedChecklistId: lastCl,
       lastCompletedFlowId: lastFl,
+      pausedChecklistId: executionState === "paused" ? (currentChecklist?.id ?? null) : null,
       voiceChecklistRunning,
       preflightTimerRunning,
       teto

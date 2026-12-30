@@ -38,7 +38,8 @@ export function matchesResponse(spoken: string, token: string): boolean {
   if (token === "#2") return /\b\d{2}\b/.test(spoken)
   if (token === "#3") return /\b\d{3}\b/.test(spoken)
   if (token === "#4") return /\b\d{4}\b/.test(spoken)
-  return spoken.includes(token.toLowerCase())
+  // Whole words, or "on" would match "confirmed"
+  return new RegExp(`\\b${token.toLowerCase()}\\b`).test(spoken)
 }
 
 function matchesAnyResponse(spoken: string, responses: string[]): boolean {

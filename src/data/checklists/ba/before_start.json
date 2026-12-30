@@ -1,0 +1,136 @@
+{
+  "id": "before_start",
+  "name": "Before Start",
+  "items": [
+    {
+      "challenge": "cockpit_preparation.ogg",
+      "response": ["completed", "set and checked"],
+      "label": "Cockpit Preparation"
+    },
+    {
+      "challenge": "parking_brake.ogg",
+      "incorrect": "are_you_sure.ogg",
+      "response": ["set", "set and checked"],
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:BRAKE PARKING INDICATOR, Bool)",
+              "expected": true
+            }
+          ]
+        }
+      ],
+      "label": "Parking Brake"
+    },
+    {
+      "challenge": "gear_pins_and_covers.ogg",
+      "response": ["removed", "set and checked"],
+      "label": "Gear Pins and Covers"
+    },
+    {
+      "challenge": "fuel_quantity.ogg",
+      "response": ["tons", "kilograms", "pounds", "kilograms balanced", "pounds balanced", "set and checked"],
+      "label": "Fuel Quantity"
+    },
+    {
+      "challenge": "takeoff_data.ogg",
+      "response": ["set", "set and checked"],
+      "label": "Takeoff Data"
+    },
+    {
+      "challenge": "baro_ref.ogg",
+      "response": ["set", "set and checked"],
+      "baro_confirmation": true,
+      "label": "Barometric Reference"
+    },
+    {
+      "label": "Signs on or auto",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SEATBELTS_SWITCH)",
+                    "expected": 0
+                  }
+                ],
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SEATBELTS_SWITCH)",
+                    "expected": 1
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SIGNS_NO_MOBILE)",
+                    "expected": 0
+                  }
+                ],
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SIGNS_NO_MOBILE)",
+                    "expected": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_signs.ogg"
+    },
+    {
+      "label": "ADIRS Nav"
+    },
+    {
+      "below_line": true,
+      "challenge": "peds.ogg",
+      "response": ["airplane mode", "set and checked"],
+      "label": "PEDs"
+    },
+    {
+      "challenge": "windows_doors.ogg",
+      "response": ["closed", "closed and armed", "set and checked"],
+      "label": "Windows and Doors"
+    },
+    {
+      "label": "Beacon On",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_LIGHTS_BEACON)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_beacon.ogg"
+    }
+  ],
+  "completion": "before_start_checklist_completed.ogg"
+}

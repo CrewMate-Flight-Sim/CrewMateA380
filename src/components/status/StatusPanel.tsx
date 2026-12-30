@@ -2,8 +2,13 @@ import { Loader2 } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { RelayPrompt } from "@/components/status/RelayPrompt"
-import { FailedChecklist, FailedFlow, FlowError, VoiceError } from "@/components/status/RunProblems"
-import { ChecklistProgress, ControlsCheckProgress, FlowProgress } from "@/components/status/RunProgress"
+import { ChecklistError, FailedChecklist, FailedFlow, FlowError, VoiceError } from "@/components/status/RunProblems"
+import {
+  ChecklistAtLine,
+  ChecklistProgress,
+  ControlsCheckProgress,
+  FlowProgress
+} from "@/components/status/RunProgress"
 import { Message, Phrases, Title } from "@/components/status/StatusParts"
 import { Button } from "@/components/ui/button"
 import { useRelayPrompt } from "@/hooks/useRelayPrompt"
@@ -88,6 +93,7 @@ export function StatusPanel({ connected, voiceEnabled, holdMuted, speechEngineEr
         />
       )
     }
+    if (!currentChecklist && checklist.error) return <ChecklistError error={checklist.error} />
     if (currentChecklist && checklist.executionState === "error" && dismissed !== checklist.stepStatuses) {
       const failedItems = currentChecklist.items.filter((_, i) => checklist.stepStatuses[i] === "failed")
       return (
@@ -102,6 +108,9 @@ export function StatusPanel({ connected, voiceEnabled, holdMuted, speechEngineEr
 
     // Only at the gate: once the engines run, the panel belongs to the flight
     if (relay.step && parked) return <RelayPrompt {...relay} />
+
+    if (currentChecklist && checklist.executionState === "paused")
+      return <ChecklistAtLine checklist={currentChecklist} hints={hintPhase} />
 
     if (!voiceEnabled)
       return <Message title="The mic is off" text="Turn it on to talk to the FO, or run a flow below." />
