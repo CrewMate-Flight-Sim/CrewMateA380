@@ -247,8 +247,8 @@ Where a command takes a number, say it naturally: "two seven zero", "three hundr
 | "Taxi checklist"                                          | TAXI                                              |
 | "Departure change checklist"                              | DEPARTURE CHANGE                                  |
 | "Lineup checklist"                                        | LINE-UP                                           |
-| "Before takeoff checklist"                                | BEFORE TAKEOFF (L61b and British Airways)         |
-| "After takeoff checklist" / "Climb checklist"             | AFTER TAKEOFF (L61b and British Airways)          |
+| "Before takeoff checklist"                                | BEFORE TAKEOFF (Block 2 and British Airways)      |
+| "After takeoff checklist" / "Climb checklist"             | AFTER TAKEOFF (Block 2 and British Airways)       |
 | "Approach checklist"                                      | APPROACH                                          |
 | "Landing checklist"                                       | LANDING                                           |
 | "After landing checklist"                                 | AFTER LANDING (every set except Block 7)          |
@@ -446,9 +446,9 @@ The answers that carry numbers — speeds, altimeter settings, minimums, the run
 
 ### Checklist Sets
 
-The aircraft has four checklist sets, chosen with **Checklist Version** in the EFB: L61b, Airbus Block 7, Emirates and British Airways. CrewMate follows the one the aircraft uses, and the top of the status box shows its name. The FO ticks the items on the ECAM as you answer. If you ask for a checklist the set does not have, the FO says "are you sure?" and the main window says why.
+The aircraft has four checklist sets, chosen with **Checklist Version** in the EFB: Airbus Block 2, Airbus Block 7, Emirates and British Airways. CrewMate follows the one the aircraft uses, and the top of the status box shows its name. The FO ticks the items on the ECAM as you answer. If you ask for a checklist the set does not have, the FO says "are you sure?" and the main window says why.
 
-**The line.** On L61b and British Airways, the BEFORE START and BEFORE TAKEOFF checklists have two parts. The FO reads down to the line and stops. Other commands work while the checklist waits, so you can run the before start or before takeoff flow. Say **"below the line"**, or click **Continue**, for the rest.
+**The line.** On Block 2 and British Airways, the BEFORE START and BEFORE TAKEOFF checklists have two parts. The FO reads down to the line and stops. Other commands work while the checklist waits, so you can run the before start or before takeoff flow. Say **"below the line"**, or click **Continue**, for the rest.
 
 The tables from Cockpit Preparation to Securing the Aircraft show the Block 7 answers, and the same items have the same answers in every set. The items that only the other sets have are in [Other Sets](#other-sets).
 
@@ -531,25 +531,25 @@ Run silently — the FO checks signs on or auto, spoilers armed, flaps and gear 
 
 ### Other Sets
 
-| Item                                         | Say                                                                                                  |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Cockpit Preparation                          | "completed"                                                                                          |
-| Takeoff Data, Squawk                         | "set"                                                                                                |
-| Windows and Doors (L61b and British Airways) | "closed"                                                                                             |
-| PEDs                                         | "airplane mode"                                                                                      |
-| Ground Crew Clearance                        | "seen"                                                                                               |
-| ECAM Status                                  | "normal" / "checked"                                                                                 |
-| Loadsheet                                    | "received" / "received and acknowledged"                                                             |
-| Flight Instruments, Landing Runway Condition | "checked"                                                                                            |
-| Briefing                                     | "confirmed"                                                                                          |
-| Barometric Reference after takeoff           | "standard" / "set"                                                                                   |
-| Approach Phase                               | "active"                                                                                             |
-| Autothrust                                   | "on" / "off"                                                                                         |
-| Flap Settings after landing (Emirates)       | "config zero" / "config one plus f" / "config two" / "config three" — checked against the flap lever |
-| Reduced Engine Taxi                          | "considered"                                                                                         |
-| Exterior Lights                              | "set" / "off"                                                                                        |
-| Doors                                        | "disarmed"                                                                                           |
-| Beacon, ADIRS, Oxygen, APU, Laptops          | "off"                                                                                                |
+| Item                                            | Say                                                                                                  |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Cockpit Preparation                             | "completed"                                                                                          |
+| Takeoff Data, Squawk                            | "set"                                                                                                |
+| Windows and Doors (Block 2 and British Airways) | "closed"                                                                                             |
+| PEDs                                            | "airplane mode"                                                                                      |
+| Ground Crew Clearance                           | "seen"                                                                                               |
+| ECAM Status                                     | "normal" / "checked"                                                                                 |
+| Loadsheet                                       | "received" / "received and acknowledged"                                                             |
+| Flight Instruments, Landing Runway Condition    | "checked"                                                                                            |
+| Briefing                                        | "confirmed"                                                                                          |
+| Barometric Reference after takeoff              | "standard" / "set"                                                                                   |
+| Approach Phase                                  | "active"                                                                                             |
+| Autothrust                                      | "on" / "off"                                                                                         |
+| Flap Settings after landing (Emirates)          | "config zero" / "config one plus f" / "config two" / "config three" — checked against the flap lever |
+| Reduced Engine Taxi                             | "considered"                                                                                         |
+| Exterior Lights                                 | "set" / "off"                                                                                        |
+| Doors                                           | "disarmed"                                                                                           |
+| Beacon, ADIRS, Oxygen, APU, Laptops             | "off"                                                                                                |
 
 ---
 
