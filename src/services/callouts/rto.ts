@@ -1,5 +1,5 @@
 import { playSound, isSoundPlaying } from "@/services/audio/playSounds"
-import { brakesApplied, isReverseSelected } from "@/services/callouts/indications"
+import { brakesApplied, isReverse2Selected, isReverse3Selected } from "@/services/callouts/indications"
 import type { Telemetry } from "@/store/telemetryStore"
 
 // FCOM PRO-ABN-ABN-00: REVERSE GREEN, then DECEL or NO DECEL; no spoilers call, and nothing about a reverse never selected
@@ -30,7 +30,7 @@ export function startRto(rto: RtoState, t: Telemetry | null) {
 }
 
 function handleRto(rto: RtoState, t: Telemetry, prevSpeed: number, now: number) {
-  if (!rto.calledReverse && isReverseSelected(t)) {
+  if (!rto.calledReverse && (isReverse2Selected(t) || isReverse3Selected(t))) {
     playSound("reverse_green.ogg")
     rto.calledReverse = true
     return

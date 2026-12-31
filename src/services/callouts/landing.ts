@@ -1,5 +1,5 @@
 import { playSound, isSoundPlaying } from "@/services/audio/playSounds"
-import { brakesApplied, isReverseSelected } from "@/services/callouts/indications"
+import { brakesApplied, isReverse2Selected, isReverse3Selected } from "@/services/callouts/indications"
 import { usePassingAltitudeStore } from "@/store/passingAltitudeStore"
 import type { Telemetry } from "@/store/telemetryStore"
 
@@ -74,11 +74,20 @@ function handleSpoilersPhase(ls: LandingSequenceState, t: Telemetry, elapsed: nu
 }
 
 function handleReverserPhase(ls: LandingSequenceState, t: Telemetry, elapsed: number, now: number) {
-  if (sawIndication(ls, isReverseSelected(t), now)) {
-    playSound("reverse_green.ogg")
+  const rev2 = isReverse2Selected(t)
+  const rev3 = isReverse3Selected(t)
+
+  if (sawIndication(ls, rev2 || rev3, now)) {
+    if (rev2 && rev3) {
+      playSound("reverse_green.ogg")
+    } else if (!rev2) {
+      playSound("no_reverse_engine_2.ogg")
+    } else {
+      playSound("no_reverse_engine_3.ogg")
+    }
     advancePhase(ls, "decel", now)
   } else if (ls.readySince === null && elapsed >= REVERSER_TIMEOUT) {
-    playSound("no_reverse_engine_2_and_3.ogg")
+    playSound("no_reverse.ogg")
     advancePhase(ls, "decel", now)
   }
 }
