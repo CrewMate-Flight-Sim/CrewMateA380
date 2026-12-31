@@ -175,8 +175,22 @@ $phrases = @{
     "reduced_engine_taxi"                       = "Reduced engine taxi"
     "down_to_the_line"                          = "Down to the line"
     "before_takeoff_checklist_completed"        = "Before takeoff checklist completed"
-    "after_takeoff_checklist_completed"         = "After takeoff checklist completed"
+    "after_takeoff_checklist_completed"         = "After takeoff climb checklist completed"
     "after_landing_checklist_completed"         = "After landing checklist completed"
+    "completed"                                 = "completed"
+    "airp_mode"                                 = "Airplane mode"
+    "irs_not_rdy"                               = "ADIRS not aligned"
+    "irs_not_off"                               = "ADIRS not off"
+    "v1_vr_v2_thr"                              = "V1, VR, V2, thrust rating"
+    "closed"                                    = "Closed"
+    "check_autobrake"                           = "Check autobrake"
+    "apu_not_started"                           = "APU not started"
+    "cabin_not_rdy"                             = "Cabin not secure"
+    "check_fuel_pumps"                          = "Check fuel pumps off"
+    "check_apu_bleed"                           = "Check APU bleed off"
+    "check_engines"                             = "Check engines off"
+    "check_oxy"                                 = "Check oxygen off"
+    "check_eelt"                                = "Check emergency exit light off"
 }
 
 # Find Python automatically

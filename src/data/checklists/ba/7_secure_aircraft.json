@@ -5,24 +5,73 @@
     {
       "challenge": "adirs.ogg",
       "response": ["off", "set and checked"],
-      "label": "ADIRS"
+      "label": "ADIRS",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_IRS1_STATE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_IRS2_STATE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_IRS3_STATE)", "expected": 0 }
+          ]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
-      "label": "Oxygen Off"
+      "label": "Oxygen Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(L:INI_CREW_SUPPLY)", "expected": 0 }]
+        }
+      ],
+      "incorrect": "check_oxygen.ogg"
     },
     {
-      "label": "APU Bleed Off"
+      "label": "APU Bleed Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(L:INI_APU_BLEED_BUTTON)", "expected": 0 }]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
-      "label": "Emergency Exit Light Off"
+      "label": "Emergency Exit Light Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(L:INI_EMER_EXIT_SWITCH)", "expected": 2 }]
+        }
+      ],
+      "incorrect": "check_eelt.ogg"
     },
     {
-      "label": "Signs Off"
+      "label": "Signs Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_SIGNS_NO_MOBILE)", "expected": 2 },
+            { "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 2 }
+          ]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
       "challenge": "apu.ogg",
       "response": ["off", "set and checked"],
-      "label": "APU"
+      "label": "APU",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(L:INI_APU_MASTER_SWITCH)", "expected": 0 }]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
       "challenge": "laptops.ogg",

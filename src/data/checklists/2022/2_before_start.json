@@ -26,7 +26,9 @@
             { "type": "simvar", "var": "(L:INI_DOOR12_ARMED)", "expected": 1 },
             { "type": "simvar", "var": "(L:INI_DOOR13_ARMED)", "expected": 1 },
             { "type": "simvar", "var": "(L:INI_DOOR14_ARMED)", "expected": 1 },
-            { "type": "simvar", "var": "(L:INI_DOOR15_ARMED)", "expected": 1 }
+            { "type": "simvar", "var": "(L:INI_DOOR15_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_WINDOW_LEFT_STATE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_WINDOW_RIGHT_STATE)", "expected": 0 }
           ]
         }
       ],

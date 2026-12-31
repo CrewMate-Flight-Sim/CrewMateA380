@@ -511,6 +511,7 @@
       <item>lineup checklist<tag>out.pid="checklist_lineup";</tag></item>
       <item>before takeoff checklist<tag>out.pid="checklist_before_takeoff";</tag></item>
       <item>after takeoff checklist<tag>out.pid="checklist_after_takeoff";</tag></item>
+      <item>after takeoff climb checklist<tag>out.pid="checklist_after_takeoff";</tag></item>
       <item>climb checklist<tag>out.pid="checklist_after_takeoff";</tag></item>
       <item>approach checklist<tag>out.pid="checklist_approach";</tag></item>
       <item>landing checklist<tag>out.pid="checklist_landing";</tag></item>

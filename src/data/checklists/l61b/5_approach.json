@@ -22,10 +22,40 @@
     {
       "challenge": "minimum.ogg",
       "response": ["feet", "set and checked"],
-      "label": "Minimums Reference"
+      "label": "Minimums Reference",
+      "copilot_response": "checked.ogg"
     },
     {
-      "label": "Seat Belts On"
+      "label": "Signs on or auto",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SEATBELTS_SWITCH)",
+                    "expected": 0
+                  }
+                ],
+                [
+                  {
+                    "type": "simvar",
+                    "var": "(L:INI_SEATBELTS_SWITCH)",
+                    "expected": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_signs.ogg"
     }
   ],
   "completion": "approach_checklist_completed.ogg"

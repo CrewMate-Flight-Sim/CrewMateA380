@@ -56,10 +56,7 @@
           "checks": [
             {
               "type": "any",
-              "groups": [
-                [{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 0 }],
-                [{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 1 }]
-              ]
+              "groups": [[{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 0 }]]
             },
             {
               "type": "any",
@@ -74,13 +71,52 @@
       "incorrect": "check_signs.ogg"
     },
     {
-      "label": "Ground Spoilers Armed"
+      "label": "Ground Spoilers Armed",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_SPOILERS_ARMED)",
+              "expected": 1
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_spoilers.ogg"
     },
     {
-      "label": "Flaps Takeoff"
+      "label": "Flaps Takeoff",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(A:FLAPS HANDLE INDEX, number)",
+              "expected": { "store": "takeoff.flaps" }
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_flaps.ogg"
     },
     {
-      "label": "Auto Brake RTO"
+      "label": "Auto Brake RTO",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_AUTOBRAKE_LEVEL)",
+              "expected": 4
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_autobrake.ogg"
     },
     {
       "label": "Takeoff Config"

@@ -118,13 +118,6 @@
                     "var": "(L:INI_SEATBELTS_SWITCH)",
                     "expected": 0
                   }
-                ],
-                [
-                  {
-                    "type": "simvar",
-                    "var": "(L:INI_SEATBELTS_SWITCH)",
-                    "expected": 1
-                  }
                 ]
               ]
             },
@@ -153,10 +146,22 @@
       "incorrect": "check_signs.ogg"
     },
     {
-      "label": "Seat Belts On"
-    },
-    {
-      "label": "Cabin Ready"
+      "label": "Cabin Ready",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_CABIN_IS_READY)",
+              "expected": 1
+            }
+          ]
+        }
+      ],
+      "incorrect": "cabin_not_rdy.ogg"
     },
     {
       "label": "Gear Down",
@@ -203,31 +208,33 @@
           },
           "checks": [
             {
-              "type": "store",
-              "store": "landing.flaps",
-              "equals": "3"
-            },
-            {
-              "type": "simvar",
-              "var": "(A:FLAPS HANDLE INDEX, number)",
-              "expected": 3
-            }
-          ]
-        },
-        {
-          "when": {
-            "always": true
-          },
-          "checks": [
-            {
-              "type": "store",
-              "store": "landing.flaps",
-              "equals": "Full"
-            },
-            {
-              "type": "simvar",
-              "var": "(A:FLAPS HANDLE INDEX, number)",
-              "expected": 4
+              "type": "any",
+              "groups": [
+                [
+                  {
+                    "type": "store",
+                    "store": "landing.flaps",
+                    "equals": "3"
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(A:FLAPS HANDLE INDEX, number)",
+                    "expected": 3
+                  }
+                ],
+                [
+                  {
+                    "type": "store",
+                    "store": "landing.flaps",
+                    "equals": "Full"
+                  },
+                  {
+                    "type": "simvar",
+                    "var": "(A:FLAPS HANDLE INDEX, number)",
+                    "expected": 4
+                  }
+                ]
+              ]
             }
           ]
         }

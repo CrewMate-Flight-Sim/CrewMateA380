@@ -11,10 +11,7 @@
           "checks": [
             {
               "type": "any",
-              "groups": [
-                [{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 0 }],
-                [{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 1 }]
-              ]
+              "groups": [[{ "type": "simvar", "var": "(L:INI_SEATBELTS_SWITCH)", "expected": 0 }]]
             },
             {
               "type": "any",
@@ -27,6 +24,16 @@
         }
       ],
       "incorrect": "check_signs.ogg"
+    },
+    {
+      "label": "Gear Down",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [{ "type": "simvar", "var": "(A:GEAR HANDLE POSITION,Position)", "expected": 1 }]
+        }
+      ],
+      "incorrect": "check_landing_gear.ogg"
     },
     {
       "label": "Spoilers Armed",
@@ -57,16 +64,6 @@
         }
       ],
       "incorrect": "check_flaps.ogg"
-    },
-    {
-      "label": "Gear Down",
-      "validations": [
-        {
-          "when": { "always": true },
-          "checks": [{ "type": "simvar", "var": "(A:GEAR HANDLE POSITION,Position)", "expected": 1 }]
-        }
-      ],
-      "incorrect": "check_landing_gear.ogg"
     }
   ],
   "completion": "landing_checklist_completed.ogg"

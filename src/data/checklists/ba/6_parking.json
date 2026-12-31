@@ -5,7 +5,7 @@
     {
       "challenge": "parking_brake.ogg",
       "incorrect": "are_you_sure.ogg",
-      "response": ["set", "set and checked"],
+      "response": ["on", "set and checked"],
       "validations": [
         {
           "when": {
@@ -25,22 +25,108 @@
     {
       "challenge": "doors.ogg",
       "response": ["disarmed", "set and checked"],
-      "label": "Doors"
+      "label": "Doors",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_DOOR0_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR1_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR2_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR3_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR4_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR5_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR6_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR7_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR8_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR9_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR10_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR11_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR12_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR13_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR14_ARMED)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_DOOR15_ARMED)", "expected": 0 }
+          ]
+        }
+      ]
     },
     {
-      "label": "APU Bleed On"
+      "label": "Engines Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO1_HANDLE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO2_HANDLE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO3_HANDLE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO4_HANDLE)", "expected": 0 }
+          ]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
-      "label": "Engines Off"
+      "label": "Fuel Pumps Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_INR_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_INR_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_MID_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_MID_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_INR_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_INR_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_MID_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_MID_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_1)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_2)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_3)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_4)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_OUTR_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_OUTR_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_1)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_2)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_3)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_4)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_TRIM_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_TRIM_RIGHT)", "expected": 0 }
+          ]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
-      "label": "Fuel Pumps Off"
+      "label": "Signs Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_SEATBELTS_SWITCH)",
+              "expected": 2
+            }
+          ]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     },
     {
-      "label": "Seat Belts Off"
-    },
-    {
-      "label": "Beacon Off"
+      "label": "Beacon Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_LIGHTS_BEACON)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "are_you_sure.ogg"
     }
   ],
   "completion": "parking_checklist_completed.ogg"

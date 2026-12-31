@@ -3,7 +3,20 @@
   "name": "After Landing",
   "items": [
     {
-      "label": "Ground Spoilers Disarmed"
+      "label": "Ground Spoilers Disarmed",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_SPOILERS_ARMED)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_spoilers.ogg"
     },
     {
       "challenge": "flap_settings.ogg",

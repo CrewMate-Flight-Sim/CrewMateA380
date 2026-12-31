@@ -3,7 +3,20 @@
   "name": "After Landing",
   "items": [
     {
-      "label": "Ground Spoilers Disarmed"
+      "label": "Ground Spoilers Disarmed",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_SPOILERS_ARMED)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_spoilers.ogg"
     },
     {
       "label": "Flaps Zero",
@@ -24,7 +37,25 @@
       "incorrect": "check_flaps.ogg"
     },
     {
-      "label": "APU Started"
+      "label": "APU Started",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_APU_MASTER_SWITCH)",
+              "expected": 1
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_APU_START_BUTTON)",
+              "expected": 1
+            }
+          ]
+        }
+      ],
+      "incorrect": "apu_not_started.ogg"
     }
   ],
   "completion": "after_landing_checklist_completed.ogg"

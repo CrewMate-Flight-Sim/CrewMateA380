@@ -5,7 +5,8 @@
     {
       "challenge": "cockpit_preparation.ogg",
       "response": ["completed", "set and checked"],
-      "label": "Cockpit Preparation"
+      "label": "Cockpit Preparation",
+      "copilot_response": "completed.ogg"
     },
     {
       "challenge": "gear_pins_and_covers.ogg",
@@ -14,7 +15,15 @@
     },
     {
       "challenge": "fuel_quantity.ogg",
-      "response": ["tons", "kilograms", "pounds", "kilograms balanced", "pounds balanced", "set and checked"],
+      "response": [
+        "tons",
+        "kilograms",
+        "pounds",
+        "kilograms balanced",
+        "pounds balanced",
+        "checked",
+        "set and checked"
+      ],
       "label": "Fuel Quantity"
     },
     {
@@ -80,18 +89,69 @@
       "incorrect": "check_signs.ogg"
     },
     {
-      "label": "ADIRS Nav"
+      "label": "ADIRS Nav",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_IRS1_ALIGNED)",
+              "expected": 1
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_IRS2_ALIGNED)",
+              "expected": 1
+            },
+            {
+              "type": "simvar",
+              "var": "(L:INI_IRS3_ALIGNED)",
+              "expected": 1
+            }
+          ]
+        }
+      ],
+      "incorrect": "irs_not_rdy.ogg"
     },
     {
       "below_line": true,
       "challenge": "windows_doors.ogg",
       "response": ["closed", "closed and armed", "set and checked"],
-      "label": "Windows and Doors"
+      "label": "Windows and Doors",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_DOOR0_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR1_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR2_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR3_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR4_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR5_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR6_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR7_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR8_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR9_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR10_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR11_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR12_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR13_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR14_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_DOOR15_ARMED)", "expected": 1 },
+            { "type": "simvar", "var": "(L:INI_WINDOW_LEFT_STATE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_WINDOW_RIGHT_STATE)", "expected": 0 }
+          ]
+        }
+      ],
+      "copilot_response": "closed.ogg"
     },
     {
       "challenge": "parking_brake.ogg",
       "incorrect": "are_you_sure.ogg",
-      "response": ["set", "set and checked"],
+      "response": ["on", "set and checked"],
       "validations": [
         {
           "when": {

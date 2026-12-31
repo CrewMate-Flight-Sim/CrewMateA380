@@ -143,7 +143,22 @@
       "incorrect": "check_signs.ogg"
     },
     {
-      "label": "Cabin Ready"
+      "label": "Cabin Ready",
+      "validations": [
+        {
+          "when": {
+            "always": true
+          },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_CABIN_IS_READY)",
+              "expected": 1
+            }
+          ]
+        }
+      ],
+      "incorrect": "cabin_not_rdy.ogg"
     },
     {
       "label": "Gear Down",

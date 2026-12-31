@@ -8,7 +8,19 @@
       "label": "Parking Brake or Chocks"
     },
     {
-      "label": "Engines Off"
+      "label": "Engines Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO1_HANDLE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO2_HANDLE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO3_HANDLE)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_MIXTURE_RATIO4_HANDLE)", "expected": 0 }
+          ]
+        }
+      ],
+      "incorrect": "check_engines.ogg"
     },
     {
       "challenge": "beacon.ogg",
@@ -16,7 +28,35 @@
       "label": "Beacon"
     },
     {
-      "label": "Fuel Pumps Off"
+      "label": "Fuel Pumps Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_INR_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_INR_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_MID_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_AFT_MID_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_INR_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_INR_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_MID_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_FWD_MID_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_1)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_2)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_3)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_MAIN_FEED_4)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_OUTR_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_OUTR_RIGHT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_1)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_2)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_3)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_STBY_FEED_4)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_TRIM_LEFT)", "expected": 0 },
+            { "type": "simvar", "var": "(L:INI_FUEL_PUMP_TRIM_RIGHT)", "expected": 0 }
+          ]
+        }
+      ],
+      "incorrect": "check_fuel_pumps.ogg"
     }
   ],
   "completion": "parking_checklist_completed.ogg"

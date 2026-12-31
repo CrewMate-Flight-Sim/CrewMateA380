@@ -3,10 +3,36 @@
   "name": "Secure Aircraft",
   "items": [
     {
-      "label": "Oxygen Off"
+      "label": "Oxygen Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_CREW_SUPPLY)",
+              "expected": 0
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_oxygen.ogg"
     },
     {
-      "label": "Emergency Exit Light Off"
+      "label": "Emergency Exit Light Off",
+      "validations": [
+        {
+          "when": { "always": true },
+          "checks": [
+            {
+              "type": "simvar",
+              "var": "(L:INI_EMER_EXIT_SWITCH)",
+              "expected": 2
+            }
+          ]
+        }
+      ],
+      "incorrect": "check_eelt.ogg"
     },
     {
       "challenge": "efbs.ogg",

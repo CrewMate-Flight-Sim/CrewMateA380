@@ -261,7 +261,7 @@
     },
     {
       "challenge": "pitch_trim.ogg",
-      "response": ["takeoff", "set and checked"],
+      "response": ["checked", "set and checked"],
       "label": "Pitch Trim"
     }
   ],
